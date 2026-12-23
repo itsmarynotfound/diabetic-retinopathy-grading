@@ -1,0 +1,33 @@
+{
+  "created_at_utc": "2026-12-19T14:06:06.117373+00:00",
+  "metadata_path": "/Users/mac/projects/DR-Grading/data/experiment_metadata_verified.csv",
+  "metadata_sha256": "dbbf7d0e0956f767caac857a37bcb99588c384f6358c222c48e7a9da8a260d32",
+  "records_checked": 9268,
+  "dataset_split_counts": {
+    "APTOS / test": 366,
+    "APTOS / train": 2930,
+    "APTOS / validation": 366,
+    "DDR / test": 3759,
+    "IDRiD / test": 103,
+    "Messidor-2 / external_test": 1744
+  },
+  "patient_identifier_fields_in_study_metadata": [],
+  "patient_level_split_claim_supported": false,
+  "raw_file_hash": {
+    "duplicate_group_count": 159,
+    "records_in_duplicate_groups": 325,
+    "duplicate_excess_records": 166,
+    "groups_spanning_splits_within_dataset": 46,
+    "groups_spanning_datasets": 0,
+    "groups_with_label_conflicts": 30
+  },
+  "decoded_rgb_content_hash": {
+    "duplicate_group_count": 159,
+    "records_in_duplicate_groups": 325,
+    "duplicate_excess_records": 166,
+    "groups_spanning_splits_within_dataset": 46,
+    "groups_spanning_datasets": 0,
+    "groups_with_label_conflicts": 30
+  },
+  "method_note": "Exact duplicate audit only. Decoded RGB hashing catches byte-different encodings with identical decoded pixels; it does not detect resized, cropped, rotated, or otherwise near-duplicate images."
+}

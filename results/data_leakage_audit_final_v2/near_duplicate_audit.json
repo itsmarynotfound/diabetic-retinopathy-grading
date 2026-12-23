@@ -1,0 +1,21 @@
+{
+  "created_at_utc": "2026-12-23T10:29:06.190796+00:00",
+  "metadata_sha256": "dce221d19b4882e8a3db6a08e2b2a7d1d0dc09ea9b0642903ec5b46267fee08a",
+  "records_checked": 9062,
+  "method": "64-bit perceptual hash from 32x32 grayscale DCT; candidate retrieval by (threshold+1) chunk buckets; full Hamming distance verification",
+  "max_hamming_distance": 4,
+  "max_dhash_distance": 8,
+  "phash_only_candidate_pair_count": 42462,
+  "combined_filter_candidate_pair_count": 40944,
+  "combined_filter_candidate_group_count": 266,
+  "exact_pixel_pair_count": 0,
+  "combined_filter_candidate_pairs_crossing_aptos_splits": 612,
+  "combined_filter_candidate_pairs_crossing_datasets": 213,
+  "combined_filter_candidate_pairs_with_label_disagreement": 8938,
+  "manual_review_candidate_pair_count": 19,
+  "manual_review_pairs_ssim_ge_0_995": 0,
+  "review_note": "Perceptual-hash matches are candidates only. The cross-filter is a conservative retrieval aid, not proof of identity. Inspect pairs visually before changing metadata, labels, or splits; similar fundus appearance can yield false positives.",
+  "phash_candidate_csv": "results/data_leakage_audit_final_v2/near_duplicate_candidates_phash.csv",
+  "combined_candidate_csv": "results/data_leakage_audit_final_v2/near_duplicate_candidates_phash_dhash.csv",
+  "manual_review_csv": "results/data_leakage_audit_final_v2/near_duplicate_manual_review.csv"
+}

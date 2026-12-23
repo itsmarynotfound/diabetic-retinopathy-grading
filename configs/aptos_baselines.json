@@ -1,0 +1,123 @@
+{
+  "data": {
+    "metadata": "data/experiment_metadata_leakage_controlled.csv",
+    "dataset": "APTOS",
+    "train_split": "train",
+    "validation_split": "validation",
+    "expected_train_images": 2794,
+    "expected_validation_images": 350,
+    "aptos_split_seed": 20261219,
+    "aptos_test_split_random_state": 20261219,
+    "aptos_validation_split_random_state": 20261220,
+    "num_classes": 5
+  },
+  "models": {
+    "efficientnet_b0": {
+      "backend": "torchvision",
+      "architecture": "efficientnet_b0",
+      "pretrained": true,
+      "weights": "EfficientNet_B0_Weights.IMAGENET1K_V1"
+    },
+    "deit_small": {
+      "backend": "timm",
+      "architecture": "deit_small_patch16_224",
+      "pretrained": true,
+      "weights": "deit_small_patch16_224.fb_in1k"
+    },
+    "coatnet_0": {
+      "backend": "timm",
+      "architecture": "coatnet_0_rw_224",
+      "pretrained": true,
+      "weights": "coatnet_0_rw_224.sw_in1k"
+    },
+    "hybrid_coral": {
+      "backend": "hybrid",
+      "architecture": "efficientnet_b0_deit_small_cross_attention",
+      "pretrained": true,
+      "cnn_weights": "EfficientNet_B0_Weights.IMAGENET1K_V1",
+      "vit_architecture": "deit_small_patch16_224",
+      "vit_weights": "deit_small_patch16_224.fb_in1k",
+      "fusion_type": "cross_attention",
+      "loss_type": "coral",
+      "output_type": "coral_threshold_logits"
+    },
+    "hybrid_late_coral": {
+      "backend": "hybrid",
+      "architecture": "efficientnet_b0_deit_small_late_fusion",
+      "pretrained": true,
+      "cnn_weights": "EfficientNet_B0_Weights.IMAGENET1K_V1",
+      "vit_architecture": "deit_small_patch16_224",
+      "vit_weights": "deit_small_patch16_224.fb_in1k",
+      "fusion_type": "late",
+      "loss_type": "coral",
+      "output_type": "coral_threshold_logits"
+    },
+    "hybrid_cross_attention_ce": {
+      "backend": "hybrid",
+      "architecture": "efficientnet_b0_deit_small_cross_attention",
+      "pretrained": true,
+      "cnn_weights": "EfficientNet_B0_Weights.IMAGENET1K_V1",
+      "vit_architecture": "deit_small_patch16_224",
+      "vit_weights": "deit_small_patch16_224.fb_in1k",
+      "fusion_type": "cross_attention",
+      "loss_type": "cross_entropy",
+      "class_weighting": "none",
+      "output_type": "categorical_logits"
+    },
+    "dinov2_linear_probe": {
+      "backend": "dinov2",
+      "architecture": "dinov2_vits14",
+      "hub_repo": "facebookresearch/dinov2",
+      "code_revision": "7764ea0",
+      "hub_model": "dinov2_vits14",
+      "pretrained": true,
+      "input_size": 224,
+      "mean": [0.485, 0.456, 0.406],
+      "std": [0.229, 0.224, 0.225],
+      "class_weighting": "inverse_frequency",
+      "seeds": [42],
+      "provenance_tier": "supplementary_exploratory",
+      "note": "Only the new linear head is trained; backbone remains frozen. Web-pretraining overlap with external retinal images cannot be excluded."
+    }
+  },
+  "training": {
+    "seeds": [42, 43, 44],
+    "image_size": 224,
+    "batch_size": 16,
+    "epochs": 10,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "loss": "weighted_cross_entropy",
+    "class_weight_rule": "n_train / (num_classes * class_count)",
+    "horizontal_flip_probability": 0.5,
+    "rotation_degrees": 10,
+    "amp": false,
+    "checkpoint_metric": "validation_qwk",
+    "checkpoint_rule": "maximum validation QWK; ties broken by lower validation loss"
+  },
+  "evaluation": {
+    "batch_size": 16,
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 20261219,
+    "datasets": {
+      "APTOS": {
+        "split": "test",
+        "expected_images": 350
+      },
+      "Messidor-2": {
+        "split": "external_test",
+        "expected_images": 1740
+      },
+      "IDRiD": {
+        "split": "test",
+        "expected_images": 103
+      },
+      "DDR": {
+        "split": "test",
+        "expected_images": 3725
+      }
+    }
+  },
+  "output_dir": "experiments/aptos_baseline_runs"
+}

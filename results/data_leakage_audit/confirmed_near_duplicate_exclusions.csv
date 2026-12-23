@@ -1,0 +1,12 @@
+group_id,dataset,image_id,original_split,label,phash_distance,dhash_distance,ssim_224_gray,review_decision
+near_001,APTOS,772af553b8b7.png,train,3,0,0,0.999925,exclude_near_duplicate_group
+near_001,APTOS,fcc6aa6755e6.png,test,3,0,0,0.999925,exclude_near_duplicate_group
+near_002,APTOS,4d9fc85a8259.png,train,3,0,0,0.999855,exclude_near_duplicate_group
+near_002,APTOS,16ce555748d8.png,validation,4,0,0,0.999855,exclude_near_duplicate_group
+near_003,APTOS,3b018e8b7303.png,train,3,0,0,0.998522,exclude_near_duplicate_group
+near_003,APTOS,3ddb86eb530e.png,train,2,0,0,0.998535,exclude_near_duplicate_group
+near_003,APTOS,0243404e8a00.png,validation,4,0,0,0.998535,exclude_near_duplicate_group
+near_004,APTOS,3435fd8675a2.png,train,3,0,0,0.999744,exclude_near_duplicate_group
+near_004,APTOS,c62585bd68fb.png,train,4,0,0,0.999744,exclude_near_duplicate_group
+near_005,APTOS,d035c2bd9104.png,train,3,0,0,0.999638,exclude_near_duplicate_group
+near_005,APTOS,cd93a472e5cd.png,train,4,0,0,0.999638,exclude_near_duplicate_group

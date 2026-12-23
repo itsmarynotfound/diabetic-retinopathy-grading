@@ -10,8 +10,12 @@
     "loss": "Weighted CrossEntropyLoss",
     "epochs": 10,
     "device": "Apple MPS",
-    "best_epoch": 8,
-    "best_validation_qwk": 0.8895,
-    "checkpoint_verified": false,
-    "history_source": "Recovered from conversation logs"
+    "best_epoch": 10,
+    "best_validation_qwk": 0.8930607512112971,
+    "checkpoint_verified": true,
+    "checkpoint_path": "experiments/efficientnet_b0_run2/best_checkpoint.pth",
+    "checkpoint_sha256": "e9cda508534cc44570489894d395103b0e08bdb32a49e532c62c8beb52b923ca",
+    "checkpoint_seed": null,
+    "history_source": "experiments/efficientnet_b0_run2/training_history.csv",
+    "training_script_available": false
 }
