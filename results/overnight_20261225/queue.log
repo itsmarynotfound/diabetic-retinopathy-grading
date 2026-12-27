@@ -1,0 +1,461 @@
+
+[2026-12-24T21:32:50.145565+00:00] START training efficientnet_b0 seed 44: /usr/local/bin/python3 scripts/train_aptos_baseline.py --model efficientnet_b0 --seed 44 --resume-run-dir experiments/aptos_baseline_runs/efficientnet_b0_seed44_20261224T211718Z
+Resuming efficientnet_b0_seed44_20261224T211718Z from epoch 1; next epoch=2
+efficientnet_b0_seed44_20261224T211718Z epoch 2/10 train_qwk=0.8923 val_qwk=0.8273 val_loss=0.9897
+efficientnet_b0_seed44_20261224T211718Z epoch 3/10 train_qwk=0.8507 val_qwk=0.8526 val_loss=0.9521
+efficientnet_b0_seed44_20261224T211718Z epoch 4/10 train_qwk=0.8766 val_qwk=0.8473 val_loss=0.8570
+efficientnet_b0_seed44_20261224T211718Z epoch 5/10 train_qwk=0.8904 val_qwk=0.8785 val_loss=0.8799
+efficientnet_b0_seed44_20261224T211718Z epoch 6/10 train_qwk=0.9133 val_qwk=0.8772 val_loss=0.9421
+efficientnet_b0_seed44_20261224T211718Z epoch 7/10 train_qwk=0.9247 val_qwk=0.8733 val_loss=1.1577
+efficientnet_b0_seed44_20261224T211718Z epoch 8/10 train_qwk=0.9431 val_qwk=0.8725 val_loss=1.1241
+efficientnet_b0_seed44_20261224T211718Z epoch 9/10 train_qwk=0.9401 val_qwk=0.8737 val_loss=1.4259
+efficientnet_b0_seed44_20261224T211718Z epoch 10/10 train_qwk=0.9544 val_qwk=0.8950 val_loss=1.2437
+Completed efficientnet_b0_seed44_20261224T211718Z; best epoch=10
+Run record: experiments/aptos_baseline_runs/efficientnet_b0_seed44_20261224T211718Z/run_metadata.json
+[2026-12-24T23:45:11.024087+00:00] END training efficientnet_b0 seed 44: exit=0
+
+[2026-12-24T23:45:11.025896+00:00] START evaluation efficientnet_b0_seed44_20261224T211718Z: /usr/local/bin/python3 scripts/evaluate_aptos_run.py --run-dir experiments/aptos_baseline_runs/efficientnet_b0_seed44_20261224T211718Z
+                                 run_id       model_key                                                checkpoint_sha256    dataset         split  n_images  accuracy      qwk      mae  macro_f1  macro_auc_ovr   ece_15  referable_auc  referable_pr_auc_trapezoidal  referable_average_precision  referable_threshold  referable_sensitivity  referable_specificity  accuracy_lower_95  accuracy_upper_95  qwk_lower_95  qwk_upper_95  mae_lower_95  mae_upper_95  macro_f1_lower_95  macro_f1_upper_95  macro_auc_ovr_lower_95  macro_auc_ovr_upper_95  ece_15_lower_95  ece_15_upper_95  referable_auc_lower_95  referable_auc_upper_95  referable_pr_auc_trapezoidal_lower_95  referable_pr_auc_trapezoidal_upper_95  referable_average_precision_lower_95  referable_average_precision_upper_95  referable_threshold_lower_95  referable_threshold_upper_95  referable_sensitivity_lower_95  referable_sensitivity_upper_95  referable_specificity_lower_95  referable_specificity_upper_95
+efficientnet_b0_seed44_20261224T211718Z efficientnet_b0 4a22c966b48838bbf13cf46a341296475c53ef7ab5a320a97b2740541594115e      APTOS          test       350  0.805714 0.858096 0.271429  0.633540       0.918907 0.087845       0.971756                      0.951655                     0.951866                  0.5               0.852941               0.943925           0.771429           0.842857      0.820251      0.893859      0.220000      0.325714           0.559305           0.701132                0.895684                0.942073         0.067040         0.128049                0.959038                0.982547                               0.927920                               0.971484                              0.928655                              0.971768                           0.5                           0.5                        0.794118                        0.911765                        0.920561                        0.967290
+efficientnet_b0_seed44_20261224T211718Z efficientnet_b0 4a22c966b48838bbf13cf46a341296475c53ef7ab5a320a97b2740541594115e Messidor-2 external_test      1740  0.619540 0.513644 0.554598  0.349706       0.780091 0.284823       0.827313                      0.708039                     0.708336                  0.5               0.419780               0.970428           0.606897           0.632759      0.476662      0.549888      0.529310      0.579885           0.308315           0.391850                0.765957                0.792876         0.272370         0.299333                0.806062                0.848493                               0.678049                               0.738004                              0.678673                              0.738516                           0.5                           0.5                        0.382418                        0.454945                        0.961089                        0.978988
+efficientnet_b0_seed44_20261224T211718Z efficientnet_b0 4a22c966b48838bbf13cf46a341296475c53ef7ab5a320a97b2740541594115e      IDRiD          test       103  0.368932 0.460193 0.883495  0.332092       0.803510 0.391210       0.856571                      0.923113                     0.923683                  0.5               0.828125               0.717949           0.300971           0.436893      0.301353      0.606166      0.747573      1.019417           0.245261           0.411831                0.754844                0.851114         0.325980         0.466012                0.783654                0.921484                               0.884026                               0.957305                              0.885901                              0.957781                           0.5                           0.5                        0.734375                        0.921875                        0.564103                        0.846154
+efficientnet_b0_seed44_20261224T211718Z efficientnet_b0 4a22c966b48838bbf13cf46a341296475c53ef7ab5a320a97b2740541594115e        DDR          test      3725  0.535570 0.334347 0.948188  0.277918       0.754448 0.403201       0.765324                      0.787609                     0.787673                  0.5               0.185799               0.997543           0.530195           0.540946      0.304602      0.363173      0.929396      0.967517           0.255337           0.299755                0.741706                0.767226         0.396327         0.410642                0.749969                0.778769                               0.773807                               0.800269                              0.773935                              0.800379                           0.5                           0.5                        0.168639                        0.202367                        0.995086                        0.999509
+Saved frozen evaluation artifacts to /Users/mac/projects/DR-Grading/experiments/aptos_baseline_runs/efficientnet_b0_seed44_20261224T211718Z/evaluation
+[2026-12-24T23:56:02.251457+00:00] END evaluation efficientnet_b0_seed44_20261224T211718Z: exit=0
+
+[2026-12-24T23:56:02.252945+00:00] START training deit_small seed 42: /usr/local/bin/python3 scripts/train_aptos_baseline.py --model deit_small --seed 42
+deit_small_seed42_20261224T235604Z epoch 1/10 train_qwk=0.6770 val_qwk=0.7832 val_loss=0.9329
+deit_small_seed42_20261224T235604Z epoch 2/10 train_qwk=0.8170 val_qwk=0.8586 val_loss=0.8008
+deit_small_seed42_20261224T235604Z epoch 3/10 train_qwk=0.8664 val_qwk=0.8449 val_loss=0.8617
+deit_small_seed42_20261224T235604Z epoch 4/10 train_qwk=0.8490 val_qwk=0.8853 val_loss=0.7498
+deit_small_seed42_20261224T235604Z epoch 5/10 train_qwk=0.8716 val_qwk=0.8835 val_loss=0.7994
+deit_small_seed42_20261224T235604Z epoch 6/10 train_qwk=0.8862 val_qwk=0.8703 val_loss=0.8369
+deit_small_seed42_20261224T235604Z epoch 7/10 train_qwk=0.8891 val_qwk=0.8771 val_loss=0.8620
+deit_small_seed42_20261224T235604Z epoch 8/10 train_qwk=0.9028 val_qwk=0.8531 val_loss=0.9423
+deit_small_seed42_20261224T235604Z epoch 9/10 train_qwk=0.9128 val_qwk=0.8429 val_loss=1.0484
+deit_small_seed42_20261224T235604Z epoch 10/10 train_qwk=0.9096 val_qwk=0.8722 val_loss=0.9694
+Completed deit_small_seed42_20261224T235604Z; best epoch=4
+Run record: experiments/aptos_baseline_runs/deit_small_seed42_20261224T235604Z/run_metadata.json
+[2026-12-25T00:28:54.278032+00:00] END training deit_small seed 42: exit=0
+
+[2026-12-25T00:28:54.279939+00:00] START evaluation deit_small_seed42_20261224T235604Z: /usr/local/bin/python3 scripts/evaluate_aptos_run.py --run-dir experiments/aptos_baseline_runs/deit_small_seed42_20261224T235604Z
+                            run_id  model_key                                                checkpoint_sha256    dataset         split  n_images  accuracy      qwk      mae  macro_f1  macro_auc_ovr   ece_15  referable_auc  referable_pr_auc_trapezoidal  referable_average_precision  referable_threshold  referable_sensitivity  referable_specificity  accuracy_lower_95  accuracy_upper_95  qwk_lower_95  qwk_upper_95  mae_lower_95  mae_upper_95  macro_f1_lower_95  macro_f1_upper_95  macro_auc_ovr_lower_95  macro_auc_ovr_upper_95  ece_15_lower_95  ece_15_upper_95  referable_auc_lower_95  referable_auc_upper_95  referable_pr_auc_trapezoidal_lower_95  referable_pr_auc_trapezoidal_upper_95  referable_average_precision_lower_95  referable_average_precision_upper_95  referable_threshold_lower_95  referable_threshold_upper_95  referable_sensitivity_lower_95  referable_sensitivity_upper_95  referable_specificity_lower_95  referable_specificity_upper_95
+deit_small_seed42_20261224T235604Z deit_small bcc3613cbdfae541542e3cc5d3715c1dafd447898f9107d6fb328cc08d0dd84f      APTOS          test       350  0.782857 0.858386 0.288571  0.627380       0.916268 0.073858       0.968767                      0.945756                     0.945991                  0.5               0.882353               0.925234           0.740000           0.820000      0.812413      0.901277      0.228571      0.351429           0.562354           0.691376                0.891881                0.940310         0.054086         0.112629                0.955332                0.981172                               0.920701                               0.968284                              0.921509                              0.968546                           0.5                           0.5                        0.823529                        0.933824                        0.897196                        0.953271
+deit_small_seed42_20261224T235604Z deit_small bcc3613cbdfae541542e3cc5d3715c1dafd447898f9107d6fb328cc08d0dd84f Messidor-2 external_test      1740  0.566667 0.360156 0.660345  0.273418       0.714337 0.223635       0.689768                      0.524438                     0.525279                  0.5               0.195604               0.982879           0.554598           0.579310      0.314274      0.405854      0.633894      0.686782           0.243893           0.303479                0.697819                0.731202         0.212191         0.236116                0.661693                0.716480                               0.487317                               0.563741                              0.489327                              0.564928                           0.5                           0.5                        0.164835                        0.226374                        0.975856                        0.989105
+deit_small_seed42_20261224T235604Z deit_small bcc3613cbdfae541542e3cc5d3715c1dafd447898f9107d6fb328cc08d0dd84f      IDRiD          test       103  0.262136 0.563093 0.922330  0.275835       0.764568 0.357581       0.856971                      0.926703                     0.927211                  0.5               0.765625               0.846154           0.184466           0.339806      0.438880      0.669106      0.805583      1.048544           0.188483           0.358162                0.703077                0.818690         0.298073         0.451134                0.785657                0.920272                               0.888125                               0.958790                              0.889967                              0.959212                           0.5                           0.5                        0.656250                        0.859375                        0.717949                        0.948718
+deit_small_seed42_20261224T235604Z deit_small bcc3613cbdfae541542e3cc5d3715c1dafd447898f9107d6fb328cc08d0dd84f        DDR          test      3725  0.537450 0.349508 0.908993  0.297224       0.679111 0.341656       0.697218                      0.729321                     0.729412                  0.5               0.199408               0.991155           0.529396           0.545235      0.320566      0.377972      0.888054      0.930470           0.275651           0.319386                0.661222                0.695292         0.334276         0.352975                0.680502                0.713354                               0.713234                               0.743990                              0.713420                              0.744144                           0.5                           0.5                        0.182234                        0.216568                        0.986732                        0.994595
+Saved frozen evaluation artifacts to /Users/mac/projects/DR-Grading/experiments/aptos_baseline_runs/deit_small_seed42_20261224T235604Z/evaluation
+[2026-12-25T00:30:47.523682+00:00] END evaluation deit_small_seed42_20261224T235604Z: exit=0
+
+[2026-12-25T00:30:47.525720+00:00] START training deit_small seed 43: /usr/local/bin/python3 scripts/train_aptos_baseline.py --model deit_small --seed 43
+deit_small_seed43_20261225T003049Z epoch 1/10 train_qwk=0.7003 val_qwk=0.8443 val_loss=0.9165
+deit_small_seed43_20261225T003049Z epoch 2/10 train_qwk=0.7793 val_qwk=0.8409 val_loss=0.8839
+deit_small_seed43_20261225T003049Z epoch 3/10 train_qwk=0.8316 val_qwk=0.7980 val_loss=0.8676
+deit_small_seed43_20261225T003049Z epoch 4/10 train_qwk=0.8566 val_qwk=0.8490 val_loss=0.8827
+deit_small_seed43_20261225T003049Z epoch 5/10 train_qwk=0.8737 val_qwk=0.8737 val_loss=0.7927
+deit_small_seed43_20261225T003049Z epoch 6/10 train_qwk=0.8862 val_qwk=0.8042 val_loss=0.9279
+deit_small_seed43_20261225T003049Z epoch 7/10 train_qwk=0.9069 val_qwk=0.8632 val_loss=0.8029
+deit_small_seed43_20261225T003049Z epoch 8/10 train_qwk=0.8926 val_qwk=0.8658 val_loss=0.7830
+deit_small_seed43_20261225T003049Z epoch 9/10 train_qwk=0.9103 val_qwk=0.8514 val_loss=0.8482
+deit_small_seed43_20261225T003049Z epoch 10/10 train_qwk=0.9233 val_qwk=0.8418 val_loss=1.0257
+Completed deit_small_seed43_20261225T003049Z; best epoch=5
+Run record: experiments/aptos_baseline_runs/deit_small_seed43_20261225T003049Z/run_metadata.json
+[2026-12-25T01:03:44.279284+00:00] END training deit_small seed 43: exit=0
+
+[2026-12-25T01:03:44.281494+00:00] START evaluation deit_small_seed43_20261225T003049Z: /usr/local/bin/python3 scripts/evaluate_aptos_run.py --run-dir experiments/aptos_baseline_runs/deit_small_seed43_20261225T003049Z
+                            run_id  model_key                                                checkpoint_sha256    dataset         split  n_images  accuracy      qwk      mae  macro_f1  macro_auc_ovr   ece_15  referable_auc  referable_pr_auc_trapezoidal  referable_average_precision  referable_threshold  referable_sensitivity  referable_specificity  accuracy_lower_95  accuracy_upper_95  qwk_lower_95  qwk_upper_95  mae_lower_95  mae_upper_95  macro_f1_lower_95  macro_f1_upper_95  macro_auc_ovr_lower_95  macro_auc_ovr_upper_95  ece_15_lower_95  ece_15_upper_95  referable_auc_lower_95  referable_auc_upper_95  referable_pr_auc_trapezoidal_lower_95  referable_pr_auc_trapezoidal_upper_95  referable_average_precision_lower_95  referable_average_precision_upper_95  referable_threshold_lower_95  referable_threshold_upper_95  referable_sensitivity_lower_95  referable_sensitivity_upper_95  referable_specificity_lower_95  referable_specificity_upper_95
+deit_small_seed43_20261225T003049Z deit_small 20336b8c2dfcfa7a5d549a8778012d37c4a90237f4fe651e2cde011239918baa      APTOS          test       350  0.771429 0.816424 0.351429  0.577231       0.933701 0.021103       0.981515                      0.969695                     0.969817                  0.5               0.977941               0.855140           0.734286           0.808571      0.765438      0.865808      0.282857      0.422857           0.509418           0.639761                0.913754                0.951236         0.031420         0.077890                0.971928                0.990002                               0.953192                               0.984237                              0.953566                              0.984348                           0.5                           0.5                        0.948529                        1.000000                        0.827103                        0.887850
+deit_small_seed43_20261225T003049Z deit_small 20336b8c2dfcfa7a5d549a8778012d37c4a90237f4fe651e2cde011239918baa Messidor-2 external_test      1740  0.612069 0.345135 0.640805  0.313907       0.704190 0.310125       0.703844                      0.568921                     0.569500                  0.5               0.241758               0.985992           0.602874           0.622414      0.294768      0.393134      0.614943      0.666092           0.274656           0.350638                0.686295                0.722119         0.299621         0.322791                0.675295                0.731133                               0.532387                               0.607438                              0.533605                              0.608282                           0.5                           0.5                        0.206593                        0.276923                        0.979747                        0.992218
+deit_small_seed43_20261225T003049Z deit_small 20336b8c2dfcfa7a5d549a8778012d37c4a90237f4fe651e2cde011239918baa      IDRiD          test       103  0.320388 0.265152 1.271845  0.253841       0.715588 0.199263       0.867388                      0.927677                     0.928223                  0.5               0.984375               0.128205           0.242718           0.407767      0.125213      0.398349      1.087379      1.456311           0.181829           0.327345                0.650248                0.775028         0.144647         0.283899                0.794862                0.926683                               0.886993                               0.961105                              0.888852                              0.961506                           0.5                           0.5                        0.953125                        1.000000                        0.025641                        0.231410
+deit_small_seed43_20261225T003049Z deit_small 20336b8c2dfcfa7a5d549a8778012d37c4a90237f4fe651e2cde011239918baa        DDR          test      3725  0.531275 0.239323 0.978792  0.256035       0.711490 0.404575       0.751133                      0.744443                     0.744550                  0.5               0.158580               0.982310           0.524295           0.538255      0.210156      0.269743      0.959195      0.998926           0.236284           0.275507                0.694009                0.726812         0.397763         0.414528                0.735277                0.765869                               0.727600                               0.760071                              0.727826                              0.760263                           0.5                           0.5                        0.141420                        0.174556                        0.976413                        0.987715
+Saved frozen evaluation artifacts to /Users/mac/projects/DR-Grading/experiments/aptos_baseline_runs/deit_small_seed43_20261225T003049Z/evaluation
+[2026-12-25T01:05:37.436942+00:00] END evaluation deit_small_seed43_20261225T003049Z: exit=0
+
+[2026-12-25T01:05:37.439374+00:00] START training deit_small seed 44: /usr/local/bin/python3 scripts/train_aptos_baseline.py --model deit_small --seed 44
+deit_small_seed44_20261225T010539Z epoch 1/10 train_qwk=0.7014 val_qwk=0.7909 val_loss=0.9453
+deit_small_seed44_20261225T010539Z epoch 2/10 train_qwk=0.7986 val_qwk=0.8521 val_loss=0.8973
+deit_small_seed44_20261225T010539Z epoch 3/10 train_qwk=0.8171 val_qwk=0.8462 val_loss=0.8472
+deit_small_seed44_20261225T010539Z epoch 4/10 train_qwk=0.8413 val_qwk=0.8604 val_loss=0.7787
+deit_small_seed44_20261225T010539Z epoch 5/10 train_qwk=0.8672 val_qwk=0.8410 val_loss=0.7725
+deit_small_seed44_20261225T010539Z epoch 6/10 train_qwk=0.8789 val_qwk=0.8456 val_loss=0.8460
+deit_small_seed44_20261225T010539Z epoch 7/10 train_qwk=0.8892 val_qwk=0.8557 val_loss=0.8626
+deit_small_seed44_20261225T010539Z epoch 8/10 train_qwk=0.9008 val_qwk=0.8419 val_loss=1.0609
+deit_small_seed44_20261225T010539Z epoch 9/10 train_qwk=0.8989 val_qwk=0.8480 val_loss=0.9440
+deit_small_seed44_20261225T010539Z epoch 10/10 train_qwk=0.9149 val_qwk=0.8318 val_loss=1.1033
+Completed deit_small_seed44_20261225T010539Z; best epoch=4
+Run record: experiments/aptos_baseline_runs/deit_small_seed44_20261225T010539Z/run_metadata.json
+[2026-12-25T01:38:35.472598+00:00] END training deit_small seed 44: exit=0
+
+[2026-12-25T01:38:35.475015+00:00] START evaluation deit_small_seed44_20261225T010539Z: /usr/local/bin/python3 scripts/evaluate_aptos_run.py --run-dir experiments/aptos_baseline_runs/deit_small_seed44_20261225T010539Z
+                            run_id  model_key                                                checkpoint_sha256    dataset         split  n_images  accuracy      qwk      mae  macro_f1  macro_auc_ovr   ece_15  referable_auc  referable_pr_auc_trapezoidal  referable_average_precision  referable_threshold  referable_sensitivity  referable_specificity  accuracy_lower_95  accuracy_upper_95  qwk_lower_95  qwk_upper_95  mae_lower_95  mae_upper_95  macro_f1_lower_95  macro_f1_upper_95  macro_auc_ovr_lower_95  macro_auc_ovr_upper_95  ece_15_lower_95  ece_15_upper_95  referable_auc_lower_95  referable_auc_upper_95  referable_pr_auc_trapezoidal_lower_95  referable_pr_auc_trapezoidal_upper_95  referable_average_precision_lower_95  referable_average_precision_upper_95  referable_threshold_lower_95  referable_threshold_upper_95  referable_sensitivity_lower_95  referable_sensitivity_upper_95  referable_specificity_lower_95  referable_specificity_upper_95
+deit_small_seed44_20261225T010539Z deit_small 2584a061da2c5b2cea5d2b0b877b35b512ff75cc1a6c6a98aff5bd988341eeee      APTOS          test       350  0.725714 0.843665 0.342857  0.567129       0.920536 0.075285       0.974814                      0.957430                     0.957608                  0.5               0.838235               0.939252           0.685714           0.762857      0.798903      0.883404      0.288571      0.400000           0.506352           0.625542                0.899171                0.941035         0.060470         0.119905                0.962411                0.985434                               0.936857                               0.976248                              0.937327                              0.976439                           0.5                           0.5                        0.772059                        0.897059                        0.911215                        0.967290
+deit_small_seed44_20261225T010539Z deit_small 2584a061da2c5b2cea5d2b0b877b35b512ff75cc1a6c6a98aff5bd988341eeee Messidor-2 external_test      1740  0.594828 0.264823 0.677586  0.263486       0.726209 0.277725       0.714761                      0.550911                     0.551922                  0.5               0.120879               0.992218           0.587931           0.601149      0.208996      0.314956      0.655172      0.701149           0.225184           0.298737                0.710056                0.742858         0.269281         0.287078                0.688754                0.742422                               0.510842                               0.592182                              0.513512                              0.593942                           0.5                           0.5                        0.094505                        0.147253                        0.986770                        0.996109
+deit_small_seed44_20261225T010539Z deit_small 2584a061da2c5b2cea5d2b0b877b35b512ff75cc1a6c6a98aff5bd988341eeee      IDRiD          test       103  0.339806 0.446961 0.980583  0.327825       0.749146 0.188912       0.827724                      0.898606                     0.899494                  0.5               0.859375               0.461538           0.252427           0.427184      0.281736      0.589753      0.825243      1.145631           0.238702           0.418528                0.684987                0.809782         0.148944         0.292153                0.745974                0.894631                               0.844844                               0.940784                              0.848497                              0.941896                           0.5                           0.5                        0.765625                        0.937500                        0.307692                        0.615385
+deit_small_seed44_20261225T010539Z deit_small 2584a061da2c5b2cea5d2b0b877b35b512ff75cc1a6c6a98aff5bd988341eeee        DDR          test      3725  0.496107 0.150243 1.062282  0.200982       0.656400 0.427197       0.704876                      0.693281                     0.693434                  0.5               0.092899               0.980835           0.490732           0.501745      0.122925      0.177907      1.043221      1.081074           0.184754           0.217634                0.638409                0.673652         0.420110         0.434498                0.688577                0.720619                               0.674455                               0.711265                              0.674763                              0.711542                           0.5                           0.5                        0.079882                        0.105932                        0.974447                        0.986732
+Saved frozen evaluation artifacts to /Users/mac/projects/DR-Grading/experiments/aptos_baseline_runs/deit_small_seed44_20261225T010539Z/evaluation
+[2026-12-25T01:40:28.735731+00:00] END evaluation deit_small_seed44_20261225T010539Z: exit=0
+
+[2026-12-25T01:40:28.738275+00:00] START training coatnet_0 seed 42: /usr/local/bin/python3 scripts/train_aptos_baseline.py --model coatnet_0 --seed 42
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+Retrying in 1s [Retry 1/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+Retrying in 2s [Retry 2/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+Retrying in 4s [Retry 3/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+Retrying in 8s [Retry 4/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+Retrying in 8s [Retry 5/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+Retrying in 1s [Retry 1/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+Retrying in 2s [Retry 2/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+Retrying in 4s [Retry 3/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+Retrying in 8s [Retry 4/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+Retrying in 8s [Retry 5/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+httpcore2.ConnectError: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+httpx2.ConnectError: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/mac/projects/DR-Grading/scripts/train_aptos_baseline.py", line 551, in <module>
+    main()
+    ~~~~^^
+  File "/Users/mac/projects/DR-Grading/scripts/train_aptos_baseline.py", line 296, in main
+    model, pretrained_source = build_model(
+                               ~~~~~~~~~~~^
+        model_config, config["data"]["num_classes"], counts.tolist()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/mac/projects/DR-Grading/scripts/train_aptos_baseline.py", line 139, in build_model
+    model = timm.create_model(
+        model_config["architecture"],
+    ...<2 lines>...
+        num_classes=num_classes,
+    )
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/_factory.py", line 230, in create_model
+    model = create_fn(
+        pretrained=pretrained,
+    ...<3 lines>...
+        **kwargs,
+    )
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/maxxvit.py", line 2557, in coatnet_0_rw_224
+    return _create_maxxvit('coatnet_0_rw_224', pretrained=pretrained, **kwargs)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/maxxvit.py", line 2300, in _create_maxxvit
+    return build_model_with_cfg(
+        MaxxVit, variant, pretrained,
+    ...<2 lines>...
+        pretrained_filter_fn=checkpoint_filter_fn,
+        **kwargs)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/_builder.py", line 504, in build_model_with_cfg
+    load_pretrained(
+    ~~~~~~~~~~~~~~~^
+        model,
+        ^^^^^^
+    ...<5 lines>...
+        cache_dir=cache_dir,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/_builder.py", line 232, in load_pretrained
+    state_dict = load_state_dict_from_hf(pretrained_loc, weights_only=True, cache_dir=cache_dir)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/_hub.py", line 268, in load_state_dict_from_hf
+    cached_file = hf_hub_download(
+        hf_model_id,
+    ...<2 lines>...
+        cache_dir=cache_dir,
+    )
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/huggingface_hub/utils/_http.py", line 276, in _inner
+    return fn(*args, **kwargs)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/huggingface_hub/file_download.py", line 1047, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+        # Destination
+    ...<15 lines>...
+        dry_run=dry_run,
+    )
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/huggingface_hub/file_download.py", line 1194, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/huggingface_hub/file_download.py", line 1962, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+    ...<3 lines>...
+    ) from head_call_error
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+[2026-12-25T01:41:17.400435+00:00] END training coatnet_0 seed 42: exit=1
+
+[2026-12-25T01:41:17.401327+00:00] START training coatnet_0 seed 43: /usr/local/bin/python3 scripts/train_aptos_baseline.py --model coatnet_0 --seed 43
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+Retrying in 1s [Retry 1/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+Retrying in 2s [Retry 2/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+Retrying in 4s [Retry 3/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+Retrying in 8s [Retry 4/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+Retrying in 8s [Retry 5/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+Retrying in 1s [Retry 1/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+Retrying in 2s [Retry 2/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+Retrying in 4s [Retry 3/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+Retrying in 8s [Retry 4/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+Retrying in 8s [Retry 5/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+httpcore2.ConnectError: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+httpx2.ConnectError: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/mac/projects/DR-Grading/scripts/train_aptos_baseline.py", line 551, in <module>
+    main()
+    ~~~~^^
+  File "/Users/mac/projects/DR-Grading/scripts/train_aptos_baseline.py", line 296, in main
+    model, pretrained_source = build_model(
+                               ~~~~~~~~~~~^
+        model_config, config["data"]["num_classes"], counts.tolist()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/mac/projects/DR-Grading/scripts/train_aptos_baseline.py", line 139, in build_model
+    model = timm.create_model(
+        model_config["architecture"],
+    ...<2 lines>...
+        num_classes=num_classes,
+    )
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/_factory.py", line 230, in create_model
+    model = create_fn(
+        pretrained=pretrained,
+    ...<3 lines>...
+        **kwargs,
+    )
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/maxxvit.py", line 2557, in coatnet_0_rw_224
+    return _create_maxxvit('coatnet_0_rw_224', pretrained=pretrained, **kwargs)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/maxxvit.py", line 2300, in _create_maxxvit
+    return build_model_with_cfg(
+        MaxxVit, variant, pretrained,
+    ...<2 lines>...
+        pretrained_filter_fn=checkpoint_filter_fn,
+        **kwargs)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/_builder.py", line 504, in build_model_with_cfg
+    load_pretrained(
+    ~~~~~~~~~~~~~~~^
+        model,
+        ^^^^^^
+    ...<5 lines>...
+        cache_dir=cache_dir,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/_builder.py", line 232, in load_pretrained
+    state_dict = load_state_dict_from_hf(pretrained_loc, weights_only=True, cache_dir=cache_dir)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/_hub.py", line 268, in load_state_dict_from_hf
+    cached_file = hf_hub_download(
+        hf_model_id,
+    ...<2 lines>...
+        cache_dir=cache_dir,
+    )
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/huggingface_hub/utils/_http.py", line 276, in _inner
+    return fn(*args, **kwargs)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/huggingface_hub/file_download.py", line 1047, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+        # Destination
+    ...<15 lines>...
+        dry_run=dry_run,
+    )
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/huggingface_hub/file_download.py", line 1194, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/huggingface_hub/file_download.py", line 1962, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+    ...<3 lines>...
+    ) from head_call_error
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+[2026-12-25T01:42:05.504963+00:00] END training coatnet_0 seed 43: exit=1
+
+[2026-12-25T01:42:05.505859+00:00] START training coatnet_0 seed 44: /usr/local/bin/python3 scripts/train_aptos_baseline.py --model coatnet_0 --seed 44
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+Retrying in 1s [Retry 1/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+Retrying in 2s [Retry 2/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+Retrying in 4s [Retry 3/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+Retrying in 8s [Retry 4/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+Retrying in 8s [Retry 5/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/model.safetensors
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+Retrying in 1s [Retry 1/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+Retrying in 2s [Retry 2/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+Retrying in 4s [Retry 3/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+Retrying in 8s [Retry 4/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+Retrying in 8s [Retry 5/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/timm/coatnet_0_rw_224.sw_in1k/resolve/main/pytorch_model.bin
+httpcore2.ConnectError: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+httpx2.ConnectError: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/mac/projects/DR-Grading/scripts/train_aptos_baseline.py", line 551, in <module>
+    main()
+    ~~~~^^
+  File "/Users/mac/projects/DR-Grading/scripts/train_aptos_baseline.py", line 296, in main
+    model, pretrained_source = build_model(
+                               ~~~~~~~~~~~^
+        model_config, config["data"]["num_classes"], counts.tolist()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/mac/projects/DR-Grading/scripts/train_aptos_baseline.py", line 139, in build_model
+    model = timm.create_model(
+        model_config["architecture"],
+    ...<2 lines>...
+        num_classes=num_classes,
+    )
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/_factory.py", line 230, in create_model
+    model = create_fn(
+        pretrained=pretrained,
+    ...<3 lines>...
+        **kwargs,
+    )
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/maxxvit.py", line 2557, in coatnet_0_rw_224
+    return _create_maxxvit('coatnet_0_rw_224', pretrained=pretrained, **kwargs)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/maxxvit.py", line 2300, in _create_maxxvit
+    return build_model_with_cfg(
+        MaxxVit, variant, pretrained,
+    ...<2 lines>...
+        pretrained_filter_fn=checkpoint_filter_fn,
+        **kwargs)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/_builder.py", line 504, in build_model_with_cfg
+    load_pretrained(
+    ~~~~~~~~~~~~~~~^
+        model,
+        ^^^^^^
+    ...<5 lines>...
+        cache_dir=cache_dir,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/_builder.py", line 232, in load_pretrained
+    state_dict = load_state_dict_from_hf(pretrained_loc, weights_only=True, cache_dir=cache_dir)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/timm/models/_hub.py", line 268, in load_state_dict_from_hf
+    cached_file = hf_hub_download(
+        hf_model_id,
+    ...<2 lines>...
+        cache_dir=cache_dir,
+    )
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/huggingface_hub/utils/_http.py", line 276, in _inner
+    return fn(*args, **kwargs)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/huggingface_hub/file_download.py", line 1047, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+        # Destination
+    ...<15 lines>...
+        dry_run=dry_run,
+    )
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/huggingface_hub/file_download.py", line 1194, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/huggingface_hub/file_download.py", line 1962, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+    ...<3 lines>...
+    ) from head_call_error
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+[2026-12-25T01:42:53.592812+00:00] END training coatnet_0 seed 44: exit=1
+
+[2026-12-25T01:42:53.596539+00:00] START training hybrid_coral seed 42: /usr/local/bin/python3 scripts/train_aptos_baseline.py --model hybrid_coral --seed 42
+hybrid_coral_seed42_20261225T014255Z epoch 1/10 train_qwk=0.8024 val_qwk=0.8485 val_loss=0.2237
+hybrid_coral_seed42_20261225T014255Z epoch 2/10 train_qwk=0.8673 val_qwk=0.8763 val_loss=0.2065
+hybrid_coral_seed42_20261225T014255Z epoch 3/10 train_qwk=0.8858 val_qwk=0.8611 val_loss=0.2227
+hybrid_coral_seed42_20261225T014255Z epoch 4/10 train_qwk=0.9033 val_qwk=0.8695 val_loss=0.2117
+hybrid_coral_seed42_20261225T014255Z epoch 5/10 train_qwk=0.9192 val_qwk=0.8316 val_loss=0.2123
+hybrid_coral_seed42_20261225T014255Z epoch 6/10 train_qwk=0.9240 val_qwk=0.8837 val_loss=0.1977
+hybrid_coral_seed42_20261225T014255Z epoch 7/10 train_qwk=0.9331 val_qwk=0.8780 val_loss=0.2059
+hybrid_coral_seed42_20261225T014255Z epoch 8/10 train_qwk=0.9384 val_qwk=0.8892 val_loss=0.1983
+hybrid_coral_seed42_20261225T014255Z epoch 9/10 train_qwk=0.9422 val_qwk=0.8710 val_loss=0.2040
+hybrid_coral_seed42_20261225T014255Z epoch 10/10 train_qwk=0.9474 val_qwk=0.8899 val_loss=0.1963
+Completed hybrid_coral_seed42_20261225T014255Z; best epoch=10
+Run record: experiments/aptos_baseline_runs/hybrid_coral_seed42_20261225T014255Z/run_metadata.json
+[2026-12-25T04:28:46.392806+00:00] END training hybrid_coral seed 42: exit=0
+
+[2026-12-25T04:28:46.395428+00:00] START evaluation hybrid_coral_seed42_20261225T014255Z: /usr/local/bin/python3 scripts/evaluate_aptos_run.py --run-dir experiments/aptos_baseline_runs/hybrid_coral_seed42_20261225T014255Z
+                              run_id    model_key                                                checkpoint_sha256    dataset         split  n_images  accuracy      qwk      mae  macro_f1  macro_auc_ovr   ece_15  referable_auc  referable_pr_auc_trapezoidal  referable_average_precision  referable_threshold  referable_sensitivity  referable_specificity  accuracy_lower_95  accuracy_upper_95  qwk_lower_95  qwk_upper_95  mae_lower_95  mae_upper_95  macro_f1_lower_95  macro_f1_upper_95  macro_auc_ovr_lower_95  macro_auc_ovr_upper_95  ece_15_lower_95  ece_15_upper_95  referable_auc_lower_95  referable_auc_upper_95  referable_pr_auc_trapezoidal_lower_95  referable_pr_auc_trapezoidal_upper_95  referable_average_precision_lower_95  referable_average_precision_upper_95  referable_threshold_lower_95  referable_threshold_upper_95  referable_sensitivity_lower_95  referable_sensitivity_upper_95  referable_specificity_lower_95  referable_specificity_upper_95
+hybrid_coral_seed42_20261225T014255Z hybrid_coral 17f0c306a4ae72ac1282c30eaeca1be9aec7a793f44b37af1dac481edafae9fa      APTOS          test       350  0.808571 0.893694 0.242857  0.599230       0.922112 0.156807       0.976292                      0.957577                     0.957773                  0.5               0.955882               0.906542           0.777143           0.837143      0.866405      0.919600      0.197143      0.288571           0.522234           0.669392                0.900397                0.942751         0.137620         0.188740                0.965601                0.985535                               0.934032                               0.975827                              0.934798                              0.976025                           0.5                           0.5                        0.919118                        0.985294                        0.878505                        0.934579
+hybrid_coral_seed42_20261225T014255Z hybrid_coral 17f0c306a4ae72ac1282c30eaeca1be9aec7a793f44b37af1dac481edafae9fa Messidor-2 external_test      1740  0.595402 0.264713 0.668966  0.241925       0.747268 0.349951       0.804883                      0.680955                     0.681328                  0.5               0.151648               0.995331           0.589080           0.601724      0.219557      0.308313      0.650560      0.685647           0.200578           0.280170                0.733484                0.760919         0.341070         0.357954                0.781623                0.828247                               0.646931                               0.716103                              0.647791                              0.716794                           0.5                           0.5                        0.125275                        0.182418                        0.991440                        0.998444
+hybrid_coral_seed42_20261225T014255Z hybrid_coral 17f0c306a4ae72ac1282c30eaeca1be9aec7a793f44b37af1dac481edafae9fa      IDRiD          test       103  0.398058 0.535349 0.825243  0.344235       0.797475 0.092770       0.855769                      0.906585                     0.907521                  0.5               0.906250               0.564103           0.320388           0.475728      0.406887      0.644320      0.708738      0.951456           0.245454           0.431928                0.742094                0.851062         0.053746         0.166211                0.782031                0.923077                               0.855610                               0.952874                              0.858841                              0.953519                           0.5                           0.5                        0.828125                        0.968750                        0.410256                        0.717949
+hybrid_coral_seed42_20261225T014255Z hybrid_coral 17f0c306a4ae72ac1282c30eaeca1be9aec7a793f44b37af1dac481edafae9fa        DDR          test      3725  0.521879 0.240780 0.987383  0.234320       0.715683 0.428506       0.749503                      0.753009                     0.753114                  0.5               0.123669               0.991646           0.515973           0.527517      0.213767      0.268281      0.969933      1.004570           0.213385           0.253260                0.701555                0.728644         0.422902         0.435528                0.733626                0.763496                               0.736192                               0.768946                              0.736419                              0.769151                           0.5                           0.5                        0.109453                        0.137870                        0.987224                        0.995086
+Saved frozen evaluation artifacts to /Users/mac/projects/DR-Grading/experiments/aptos_baseline_runs/hybrid_coral_seed42_20261225T014255Z/evaluation
+[2026-12-25T04:40:38.272524+00:00] END evaluation hybrid_coral_seed42_20261225T014255Z: exit=0
+
+[2026-12-25T04:40:38.275337+00:00] START training hybrid_coral seed 43: /usr/local/bin/python3 scripts/train_aptos_baseline.py --model hybrid_coral --seed 43
+hybrid_coral_seed43_20261225T044040Z epoch 1/10 train_qwk=0.7905 val_qwk=0.8419 val_loss=0.2212
+hybrid_coral_seed43_20261225T044040Z epoch 2/10 train_qwk=0.8686 val_qwk=0.8778 val_loss=0.2098
+hybrid_coral_seed43_20261225T044040Z epoch 3/10 train_qwk=0.8895 val_qwk=0.8745 val_loss=0.2097
+hybrid_coral_seed43_20261225T044040Z epoch 4/10 train_qwk=0.8973 val_qwk=0.8825 val_loss=0.2075
+hybrid_coral_seed43_20261225T044040Z epoch 5/10 train_qwk=0.9129 val_qwk=0.8861 val_loss=0.2068
+hybrid_coral_seed43_20261225T044040Z epoch 6/10 train_qwk=0.9227 val_qwk=0.8933 val_loss=0.1985
+hybrid_coral_seed43_20261225T044040Z epoch 7/10 train_qwk=0.9304 val_qwk=0.8839 val_loss=0.1975
+hybrid_coral_seed43_20261225T044040Z epoch 8/10 train_qwk=0.9302 val_qwk=0.8869 val_loss=0.2022
+hybrid_coral_seed43_20261225T044040Z epoch 9/10 train_qwk=0.9414 val_qwk=0.8850 val_loss=0.1959
+hybrid_coral_seed43_20261225T044040Z epoch 10/10 train_qwk=0.9398 val_qwk=0.8864 val_loss=0.1910
+Completed hybrid_coral_seed43_20261225T044040Z; best epoch=6
+Run record: experiments/aptos_baseline_runs/hybrid_coral_seed43_20261225T044040Z/run_metadata.json
+[2026-12-25T07:25:00.363314+00:00] END training hybrid_coral seed 43: exit=0
+
+[2026-12-25T07:25:00.366221+00:00] START evaluation hybrid_coral_seed43_20261225T044040Z: /usr/local/bin/python3 scripts/evaluate_aptos_run.py --run-dir experiments/aptos_baseline_runs/hybrid_coral_seed43_20261225T044040Z
+                              run_id    model_key                                                checkpoint_sha256    dataset         split  n_images  accuracy      qwk     mae  macro_f1  macro_auc_ovr   ece_15  referable_auc  referable_pr_auc_trapezoidal  referable_average_precision  referable_threshold  referable_sensitivity  referable_specificity  accuracy_lower_95  accuracy_upper_95  qwk_lower_95  qwk_upper_95  mae_lower_95  mae_upper_95  macro_f1_lower_95  macro_f1_upper_95  macro_auc_ovr_lower_95  macro_auc_ovr_upper_95  ece_15_lower_95  ece_15_upper_95  referable_auc_lower_95  referable_auc_upper_95  referable_pr_auc_trapezoidal_lower_95  referable_pr_auc_trapezoidal_upper_95  referable_average_precision_lower_95  referable_average_precision_upper_95  referable_threshold_lower_95  referable_threshold_upper_95  referable_sensitivity_lower_95  referable_sensitivity_upper_95  referable_specificity_lower_95  referable_specificity_upper_95
+hybrid_coral_seed43_20261225T044040Z hybrid_coral f3c8facf619f18ac516402228e219a98423587dfc43c210508a04be242272f14      APTOS          test       350  0.737143 0.849682 0.36000  0.497089       0.896848 0.149465       0.968939                      0.939594                     0.939915                  0.5               0.926471               0.906542           0.702857           0.771429      0.815697      0.881316      0.302857      0.417214           0.434798           0.556872                0.873848                0.918603         0.129416         0.177226                0.955400                0.980520                               0.909447                               0.964969                              0.910430                              0.965286                           0.5                           0.5                        0.882169                        0.963235                        0.878505                        0.934579
+hybrid_coral_seed43_20261225T044040Z hybrid_coral f3c8facf619f18ac516402228e219a98423587dfc43c210508a04be242272f14 Messidor-2 external_test      1740  0.614943 0.491218 0.58908  0.318627       0.784687 0.317089       0.851399                      0.745037                     0.745514                  0.5               0.307692               0.992218           0.606322           0.623563      0.453032      0.526405      0.568966      0.609195           0.281721           0.354126                0.773115                0.796248         0.309425         0.325599                0.830932                0.872535                               0.711464                               0.780055                              0.712473                              0.780571                           0.5                           0.5                        0.276923                        0.340659                        0.987529                        0.996887
+hybrid_coral_seed43_20261225T044040Z hybrid_coral f3c8facf619f18ac516402228e219a98423587dfc43c210508a04be242272f14      IDRiD          test       103  0.436893 0.590218 0.84466  0.385063       0.756548 0.179946       0.836538                      0.895857                     0.896892                  0.5               0.875000               0.615385           0.349272           0.524272      0.468524      0.698972      0.679612      1.000000           0.291854           0.477716                0.697793                0.809598         0.135456         0.262576                0.758403                0.906651                               0.842150                               0.942808                              0.845554                              0.943714                           0.5                           0.5                        0.781250                        0.953125                        0.461538                        0.769231
+hybrid_coral_seed43_20261225T044040Z hybrid_coral f3c8facf619f18ac516402228e219a98423587dfc43c210508a04be242272f14        DDR          test      3725  0.521611 0.262086 0.97906  0.223088       0.738001 0.423100       0.775108                      0.781565                     0.781643                  0.5               0.128994               0.997052           0.516242           0.526711      0.234618      0.288386      0.962409      0.996510           0.207100           0.240303                0.725259                0.749732         0.417468         0.429452                0.760437                0.787648                               0.767039                               0.794790                              0.767219                              0.794923                           0.5                           0.5                        0.114793                        0.143195                        0.994595                        0.999017
+Saved frozen evaluation artifacts to /Users/mac/projects/DR-Grading/experiments/aptos_baseline_runs/hybrid_coral_seed43_20261225T044040Z/evaluation
+[2026-12-25T07:36:51.519918+00:00] END evaluation hybrid_coral_seed43_20261225T044040Z: exit=0
+
+[2026-12-25T07:36:51.521199+00:00] START interim aggregate: /usr/local/bin/python3 scripts/aggregate_experiment_results.py --allow-incomplete --output-dir results/overnight_20261225
+      model_key    dataset         split  n_images  seed_count    seeds                                             protocol_fingerprint  accuracy_mean  accuracy_sd  ece_15_mean  ece_15_sd  macro_auc_ovr_mean  macro_auc_ovr_sd  macro_f1_mean  macro_f1_sd  mae_mean   mae_sd  qwk_mean   qwk_sd  referable_auc_mean  referable_auc_sd  referable_average_precision_mean  referable_average_precision_sd  referable_pr_auc_trapezoidal_mean  referable_pr_auc_trapezoidal_sd  referable_sensitivity_mean  referable_sensitivity_sd  referable_specificity_mean  referable_specificity_sd  referable_threshold_mean  referable_threshold_sd
+     deit_small      APTOS          test       350           3 42;43;44 7e7a5332715bae0ef6be806e886289595f71ff35a3e625754b76718109c6c228       0.760000     0.030237     0.056748   0.030878            0.923502          0.009087       0.590580     0.032267  0.327619 0.034087  0.839492 0.021290            0.975032          0.006376                          0.957805                        0.011914                           0.957627                         0.011970                    0.899510                  0.071416                    0.906542                  0.045064                       0.5                     0.0
+     deit_small        DDR          test      3725           3 42;43;44 7e7a5332715bae0ef6be806e886289595f71ff35a3e625754b76718109c6c228       0.521611     0.022301     0.391142   0.044324            0.682334          0.027686       0.251413     0.048287  0.983356 0.076746  0.246358 0.099819            0.717742          0.029170                          0.722465                        0.026257                           0.722349                         0.026284                    0.150296                  0.053735                    0.984767                  0.005581                       0.5                     0.0
+     deit_small      IDRiD          test       103           3 42;43;44 7e7a5332715bae0ef6be806e886289595f71ff35a3e625754b76718109c6c228       0.307443     0.040421     0.248585   0.094535            0.743101          0.025043       0.285834     0.037992  1.058252 0.187255  0.425068 0.150172            0.850694          0.020563                          0.918309                        0.016302                           0.917662                         0.016510                    0.869792                  0.109746                    0.478632                  0.359279                       0.5                     0.0
+     deit_small Messidor-2 external_test      1740           3 42;43;44 7e7a5332715bae0ef6be806e886289595f71ff35a3e625754b76718109c6c228       0.591188     0.022919     0.270495   0.043695            0.714912          0.011020       0.283604     0.026709  0.659579 0.018403  0.323371 0.051258            0.702791          0.012530                          0.548901                        0.022265                           0.548090                         0.022375                    0.186081                  0.061000                    0.987030                  0.004755                       0.5                     0.0
+efficientnet_b0      APTOS          test       350           3 42;43;44 00b1699d2c9e2a4c22d810355aecc5ee56240fa791eb351a55a0af92294b5dc8       0.795238     0.013502     0.086640   0.013102            0.921505          0.005948       0.612476     0.018263  0.291429 0.032198  0.846862 0.019080            0.974929          0.003161                          0.956054                        0.004539                           0.955855                         0.004553                    0.892157                  0.034749                    0.933022                  0.015021                       0.5                     0.0
+efficientnet_b0        DDR          test      3725           3 42;43;44 00b1699d2c9e2a4c22d810355aecc5ee56240fa791eb351a55a0af92294b5dc8       0.526890     0.007518     0.389966   0.025971            0.719881          0.030295       0.260366     0.015775  0.971365 0.021207  0.291389 0.038470            0.715260          0.043416                          0.748748                        0.033763                           0.748672                         0.033774                    0.166075                  0.017173                    0.997871                  0.000284                       0.5                     0.0
+efficientnet_b0      IDRiD          test       103           3 42;43;44 00b1699d2c9e2a4c22d810355aecc5ee56240fa791eb351a55a0af92294b5dc8       0.372168     0.005605     0.363571   0.069175            0.796502          0.018625       0.339295     0.012381  0.883495 0.000000  0.491753 0.034006            0.862046          0.006612                          0.925681                        0.006939                           0.925085                         0.007061                    0.817708                  0.018042                    0.717949                  0.000000                       0.5                     0.0
+efficientnet_b0 Messidor-2 external_test      1740           3 42;43;44 00b1699d2c9e2a4c22d810355aecc5ee56240fa791eb351a55a0af92294b5dc8       0.615709     0.004037     0.276807   0.021372            0.764496          0.017313       0.346911     0.006385  0.593870 0.038529  0.441897 0.068121            0.799700          0.029000                          0.679766                        0.032251                           0.679411                         0.032320                    0.353114                  0.058987                    0.976654                  0.005612                       0.5                     0.0
+   hybrid_coral      APTOS          test       350           2    42;43 a105b5c043d0f33e4e0c5d82f77c8b3cf399f1be61c5044a6434bd87e33a231b       0.772857     0.050508     0.153136   0.005191            0.909480          0.017864       0.548160     0.072225  0.301429 0.082833  0.871688 0.031121            0.972615          0.005199                          0.948844                        0.012628                           0.948585                         0.012716                    0.941176                  0.020797                    0.906542                  0.000000                       0.5                     0.0
+   hybrid_coral        DDR          test      3725           2    42;43 a105b5c043d0f33e4e0c5d82f77c8b3cf399f1be61c5044a6434bd87e33a231b       0.521745     0.000190     0.425803   0.003823            0.726842          0.015781       0.228704     0.007942  0.983221 0.005885  0.251433 0.015065            0.762305          0.018105                          0.767378                        0.020173                           0.767287                         0.020193                    0.126331                  0.003766                    0.994349                  0.003822                       0.5                     0.0
+   hybrid_coral      IDRiD          test       103           2    42;43 a105b5c043d0f33e4e0c5d82f77c8b3cf399f1be61c5044a6434bd87e33a231b       0.417476     0.027460     0.136358   0.061643            0.777011          0.028940       0.364649     0.028870  0.834951 0.013730  0.562783 0.038798            0.846154          0.013598                          0.902207                        0.007516                           0.901221                         0.007586                    0.890625                  0.022097                    0.589744                  0.036262                       0.5                     0.0
+   hybrid_coral Messidor-2 external_test      1740           2    42;43 a105b5c043d0f33e4e0c5d82f77c8b3cf399f1be61c5044a6434bd87e33a231b       0.605172     0.013817     0.333520   0.023237            0.765977          0.026460       0.280276     0.054236  0.629023 0.056487  0.377966 0.160163            0.828141          0.032892                          0.713421                        0.045386                           0.712996                         0.045312                    0.229670                  0.110340                    0.993774                  0.002201                       0.5                     0.0
+Saved aggregate table and audit record to /Users/mac/projects/DR-Grading/results/overnight_20261225
+[2026-12-25T07:36:51.839974+00:00] END interim aggregate: exit=0

@@ -1,6 +1,6 @@
 # Baseline Experiment Provenance
 
-Updated: 2026-12-21
+Updated: 2026-12-23
 
 This file distinguishes directly checked artifacts from settings that still need source-code or run-log confirmation. Checkpoints are local/ignored artifacts and are not committed to Git.
 
@@ -36,6 +36,6 @@ A 2026 Diagnostics paper reports APTOS partition sizes of 2,930/366/366, an Effi
 ## Still unresolved
 
 - [ ] Recover or document the EfficientNet-B0 run-2 seed and original training code/log, if available.
-- [ ] Verify the ImageNet weight identifiers and software versions used for each run.
-- [ ] Decide the canonical loss-weighting policy for the new three-seed comparison.
-- [ ] Establish the complete shared training protocol before starting new runs.
+- [ ] Recover the exact ImageNet weight identifiers and software versions used by historical runs where their records are incomplete.
+- [x] Decide the canonical loss-weighting policy for the new three-seed comparison; see frozen protocol v1.0 and `configs/aptos_baselines.json`.
+- [x] Establish and statically review the complete shared training protocol before new runs; see frozen protocol v1.0. Runtime behavior is still unverified.

@@ -1,0 +1,87 @@
+{
+  "started_at_utc": "2026-12-24T21:32:50.143956+00:00",
+  "max_hours": 10.0,
+  "queue_total": 19,
+  "items": [
+    {
+      "model": "efficientnet_b0",
+      "seed": 42,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "efficientnet_b0",
+      "seed": 43,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "efficientnet_b0",
+      "seed": 44,
+      "run_dir": "experiments/aptos_baseline_runs/efficientnet_b0_seed44_20261224T211718Z",
+      "status": "complete",
+      "detail": "evaluation complete"
+    },
+    {
+      "model": "deit_small",
+      "seed": 42,
+      "run_dir": "experiments/aptos_baseline_runs/deit_small_seed42_20261224T235604Z",
+      "status": "complete",
+      "detail": "evaluation complete"
+    },
+    {
+      "model": "deit_small",
+      "seed": 43,
+      "run_dir": "experiments/aptos_baseline_runs/deit_small_seed43_20261225T003049Z",
+      "status": "complete",
+      "detail": "evaluation complete"
+    },
+    {
+      "model": "deit_small",
+      "seed": 44,
+      "run_dir": "experiments/aptos_baseline_runs/deit_small_seed44_20261225T010539Z",
+      "status": "complete",
+      "detail": "evaluation complete"
+    },
+    {
+      "model": "coatnet_0",
+      "seed": 42,
+      "run_dir": null,
+      "status": "failed",
+      "detail": "training exit=1"
+    },
+    {
+      "model": "coatnet_0",
+      "seed": 43,
+      "run_dir": null,
+      "status": "failed",
+      "detail": "training exit=1"
+    },
+    {
+      "model": "coatnet_0",
+      "seed": 44,
+      "run_dir": null,
+      "status": "failed",
+      "detail": "training exit=1"
+    },
+    {
+      "model": "hybrid_coral",
+      "seed": 42,
+      "run_dir": "experiments/aptos_baseline_runs/hybrid_coral_seed42_20261225T014255Z",
+      "status": "complete",
+      "detail": "evaluation complete"
+    },
+    {
+      "model": "hybrid_coral",
+      "seed": 43,
+      "run_dir": "experiments/aptos_baseline_runs/hybrid_coral_seed43_20261225T044040Z",
+      "status": "complete",
+      "detail": "evaluation complete"
+    }
+  ],
+  "log_path": "results/overnight_20261225/queue.log",
+  "updated_at_utc": "2026-12-25T07:36:51.840059+00:00",
+  "last_queue_index": 11,
+  "stop_reason": "time limit reached between runs",
+  "finished_at_utc": "2026-12-25T07:36:51.840054+00:00"
+}

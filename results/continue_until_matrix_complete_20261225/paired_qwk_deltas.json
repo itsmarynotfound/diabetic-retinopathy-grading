@@ -1,0 +1,829 @@
+{
+  "metric": "QWK difference (first model minus second model)",
+  "interpretation": "Descriptive paired contrasts; bootstrap intervals are conditional on observed grade counts and image-level sampling, not patient-level or seed-level confidence intervals. No multiplicity adjustment is applied.",
+  "bootstrap_seed": 20261223,
+  "complete_matrix": true,
+  "missing_comparisons": [],
+  "results": [
+    {
+      "comparison": "hybrid_coral_vs_efficientnet",
+      "first_model": "hybrid_coral",
+      "second_model": "efficientnet_b0",
+      "dataset": "APTOS",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": 0.023293774063073463,
+      "sample_sd_seed_delta_qwk": 0.013588494195220352,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": 0.036037004006840845,
+          "bootstrap_95ci": {
+            "lower_95": 0.004465003246442648,
+            "upper_95": 0.0681881173952,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": 0.024850257377900142,
+          "bootstrap_95ci": {
+            "lower_95": -0.013351256765143963,
+            "upper_95": 0.06877269928662033,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": 0.008994060804479398,
+          "bootstrap_95ci": {
+            "lower_95": -0.027659488102826563,
+            "upper_95": 0.044628842364278956,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "hybrid_coral_vs_efficientnet",
+      "first_model": "hybrid_coral",
+      "second_model": "efficientnet_b0",
+      "dataset": "Messidor-2",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": -0.058542182827333776,
+      "sample_sd_seed_delta_qwk": 0.15072676706934832,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": -0.16923430234456105,
+          "bootstrap_95ci": {
+            "lower_95": -0.22049713915349176,
+            "upper_95": -0.11752227776473938,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": 0.11311810357086804,
+          "bootstrap_95ci": {
+            "lower_95": 0.0736844926316608,
+            "upper_95": 0.15438753746668124,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": -0.11951034970830832,
+          "bootstrap_95ci": {
+            "lower_95": -0.1631929176110359,
+            "upper_95": -0.07699054218708991,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "hybrid_coral_vs_efficientnet",
+      "first_model": "hybrid_coral",
+      "second_model": "efficientnet_b0",
+      "dataset": "IDRiD",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": 0.028560722152348766,
+      "sample_sd_seed_delta_qwk": 0.046785410073483844,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": 0.04805012775397843,
+          "bootstrap_95ci": {
+            "lower_95": -0.09009078975289865,
+            "upper_95": 0.1714609622503211,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": 0.062450832261817135,
+          "bootstrap_95ci": {
+            "lower_95": -0.07132774986937908,
+            "upper_95": 0.18342579172094522,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": -0.024818793558749275,
+          "bootstrap_95ci": {
+            "lower_95": -0.187952553008791,
+            "upper_95": 0.131345904752484,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "hybrid_coral_vs_efficientnet",
+      "first_model": "hybrid_coral",
+      "second_model": "efficientnet_b0",
+      "dataset": "DDR",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": -0.04730718629375197,
+      "sample_sd_seed_delta_qwk": 0.053958370568957595,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": -0.038919887787686736,
+          "bootstrap_95ci": {
+            "lower_95": -0.06949016491201576,
+            "upper_95": -0.007733270953458278,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": 0.0019664036963684683,
+          "bootstrap_95ci": {
+            "lower_95": -0.021813299247948885,
+            "upper_95": 0.023543447878625962,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": -0.10496807478993764,
+          "bootstrap_95ci": {
+            "lower_95": -0.13433186984917875,
+            "upper_95": -0.07604469757668907,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "hybrid_coral_vs_deit",
+      "first_model": "hybrid_coral",
+      "second_model": "deit_small",
+      "dataset": "APTOS",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": 0.030663655543185103,
+      "sample_sd_seed_delta_qwk": 0.006352345169674899,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": 0.03530815945655641,
+          "bootstrap_95ci": {
+            "lower_95": -0.004904788292693238,
+            "upper_95": 0.07996045863885633,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": 0.03325808200833069,
+          "bootstrap_95ci": {
+            "lower_95": -0.017096047068002104,
+            "upper_95": 0.08150500792442378,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": 0.023424725164668203,
+          "bootstrap_95ci": {
+            "lower_95": -0.018396717331596986,
+            "upper_95": 0.06505969820265362,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "hybrid_coral_vs_deit",
+      "first_model": "hybrid_coral",
+      "second_model": "deit_small",
+      "dataset": "Messidor-2",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": 0.059983632953735655,
+      "sample_sd_seed_delta_qwk": 0.13486397974205647,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": -0.09544252489184446,
+          "bootstrap_95ci": {
+            "lower_95": -0.1395033151609843,
+            "upper_95": -0.05311918317013485,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": 0.14608271956114138,
+          "bootstrap_95ci": {
+            "lower_95": 0.09649873848164707,
+            "upper_95": 0.19670129260570676,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": 0.12931070419191004,
+          "bootstrap_95ci": {
+            "lower_95": 0.07322749494699528,
+            "upper_95": 0.18127024251176937,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "hybrid_coral_vs_deit",
+      "first_model": "hybrid_coral",
+      "second_model": "deit_small",
+      "dataset": "IDRiD",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": 0.09524510332614751,
+      "sample_sd_seed_delta_qwk": 0.1991945863798387,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": -0.027744153926996473,
+          "bootstrap_95ci": {
+            "lower_95": -0.16734321607800917,
+            "upper_95": 0.09487298738781946,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": 0.3250659485479813,
+          "bootstrap_95ci": {
+            "lower_95": 0.16169094091950834,
+            "upper_95": 0.48977091618354485,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": -0.011586484642542305,
+          "bootstrap_95ci": {
+            "lower_95": -0.19480462567482856,
+            "upper_95": 0.1700422103990965,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "hybrid_coral_vs_deit",
+      "first_model": "hybrid_coral",
+      "second_model": "deit_small",
+      "dataset": "DDR",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": -0.0022761458126115963,
+      "sample_sd_seed_delta_qwk": 0.09640225133576723,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": -0.10872731117140977,
+          "bootstrap_95ci": {
+            "lower_95": -0.13818806615372375,
+            "upper_95": -0.07995013221453123,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": 0.02276245214121264,
+          "bootstrap_95ci": {
+            "lower_95": -0.0038768732159211172,
+            "upper_95": 0.052184286961335855,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": 0.07913642159236234,
+          "bootstrap_95ci": {
+            "lower_95": 0.05652494896101061,
+            "upper_95": 0.10182151872592049,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "hybrid_coral_vs_coatnet",
+      "first_model": "hybrid_coral",
+      "second_model": "coatnet_0",
+      "dataset": "APTOS",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": -0.022368599077060864,
+      "sample_sd_seed_delta_qwk": 0.023627523009701924,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": -0.005872746735859136,
+          "bootstrap_95ci": {
+            "lower_95": -0.034843744767230074,
+            "upper_95": 0.0242627628724557,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": -0.0494360625753153,
+          "bootstrap_95ci": {
+            "lower_95": -0.09258801100232078,
+            "upper_95": -0.0015735207758051292,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": -0.011796987920008162,
+          "bootstrap_95ci": {
+            "lower_95": -0.05137780526743112,
+            "upper_95": 0.02667235959324694,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "hybrid_coral_vs_coatnet",
+      "first_model": "hybrid_coral",
+      "second_model": "coatnet_0",
+      "dataset": "Messidor-2",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": -0.10935020515013212,
+      "sample_sd_seed_delta_qwk": 0.0735692065843555,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": -0.19422336151062503,
+          "bootstrap_95ci": {
+            "lower_95": -0.2396252548052973,
+            "upper_95": -0.14424393911738007,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": -0.06377696401268562,
+          "bootstrap_95ci": {
+            "lower_95": -0.10245164850095587,
+            "upper_95": -0.025230059945203488,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": -0.07005028992708573,
+          "bootstrap_95ci": {
+            "lower_95": -0.10719152609143472,
+            "upper_95": -0.03252733734017962,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "hybrid_coral_vs_coatnet",
+      "first_model": "hybrid_coral",
+      "second_model": "coatnet_0",
+      "dataset": "IDRiD",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": -0.07909207274726444,
+      "sample_sd_seed_delta_qwk": 0.13016301441036368,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": -0.1406030086268999,
+          "bootstrap_95ci": {
+            "lower_95": -0.26335548447878143,
+            "upper_95": -0.03559208288858226,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": 0.07042666348625204,
+          "bootstrap_95ci": {
+            "lower_95": -0.07051941141121909,
+            "upper_95": 0.21256793260273865,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": -0.1670998731011455,
+          "bootstrap_95ci": {
+            "lower_95": -0.27882208036281064,
+            "upper_95": -0.04716588288819347,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "hybrid_coral_vs_coatnet",
+      "first_model": "hybrid_coral",
+      "second_model": "coatnet_0",
+      "dataset": "DDR",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": -0.05877900719492635,
+      "sample_sd_seed_delta_qwk": 0.0714969603867916,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": -0.024108801116979328,
+          "bootstrap_95ci": {
+            "lower_95": -0.05432787780512925,
+            "upper_95": 0.00430166454857186,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": -0.1410009190045195,
+          "bootstrap_95ci": {
+            "lower_95": -0.16948559399941263,
+            "upper_95": -0.11036765867617171,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": -0.011227301463280215,
+          "bootstrap_95ci": {
+            "lower_95": -0.036379392019196356,
+            "upper_95": 0.012479970776346595,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "cross_attention_vs_late_fusion",
+      "first_model": "hybrid_coral",
+      "second_model": "hybrid_late_coral",
+      "dataset": "APTOS",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": -0.00741657003657296,
+      "sample_sd_seed_delta_qwk": 0.009738648611494436,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": 0.003521439345400834,
+          "bootstrap_95ci": {
+            "lower_95": -0.020610266208192583,
+            "upper_95": 0.02781374456490791,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": -0.015146379860262016,
+          "bootstrap_95ci": {
+            "lower_95": -0.044695788950417877,
+            "upper_95": 0.014683033308571016,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": -0.010624769594857697,
+          "bootstrap_95ci": {
+            "lower_95": -0.0394068840627287,
+            "upper_95": 0.016291010546114433,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "cross_attention_vs_late_fusion",
+      "first_model": "hybrid_coral",
+      "second_model": "hybrid_late_coral",
+      "dataset": "Messidor-2",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": -0.055856000050772216,
+      "sample_sd_seed_delta_qwk": 0.06061113556760488,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": -0.12584331041114705,
+          "bootstrap_95ci": {
+            "lower_95": -0.16119234133513405,
+            "upper_95": -0.09088384063544655,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": -0.020657293206353344,
+          "bootstrap_95ci": {
+            "lower_95": -0.046829577711678734,
+            "upper_95": 0.006227754149902651,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": -0.021067396534816263,
+          "bootstrap_95ci": {
+            "lower_95": -0.052210418216521726,
+            "upper_95": 0.00942290214123234,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "cross_attention_vs_late_fusion",
+      "first_model": "hybrid_coral",
+      "second_model": "hybrid_late_coral",
+      "dataset": "IDRiD",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": -0.00599994828400896,
+      "sample_sd_seed_delta_qwk": 0.11379616500465467,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": -0.12475501926824117,
+          "bootstrap_95ci": {
+            "lower_95": -0.21833514875956903,
+            "upper_95": -0.038805163227654496,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": 0.10208582066420846,
+          "bootstrap_95ci": {
+            "lower_95": -0.017709467140625344,
+            "upper_95": 0.2259312463713687,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": 0.004669353752005834,
+          "bootstrap_95ci": {
+            "lower_95": -0.11399342152117027,
+            "upper_95": 0.1318031333392161,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "cross_attention_vs_late_fusion",
+      "first_model": "hybrid_coral",
+      "second_model": "hybrid_late_coral",
+      "dataset": "DDR",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": -0.06944679183939369,
+      "sample_sd_seed_delta_qwk": 0.05097172499654336,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": -0.048236515098862065,
+          "bootstrap_95ci": {
+            "lower_95": -0.07460526765198262,
+            "upper_95": -0.0219148918823627,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": -0.12759885302876306,
+          "bootstrap_95ci": {
+            "lower_95": -0.15111939436641503,
+            "upper_95": -0.10584853229756842,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": -0.03250500739055595,
+          "bootstrap_95ci": {
+            "lower_95": -0.0531208073023344,
+            "upper_95": -0.013039292002618705,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "coral_vs_unweighted_ce",
+      "first_model": "hybrid_coral",
+      "second_model": "hybrid_cross_attention_ce",
+      "dataset": "APTOS",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": -0.013894447153277626,
+      "sample_sd_seed_delta_qwk": 0.02585294975754258,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": 0.014566267118421794,
+          "bootstrap_95ci": {
+            "lower_95": -0.01882228441147699,
+            "upper_95": 0.052633478696351106,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": -0.03592645914720294,
+          "bootstrap_95ci": {
+            "lower_95": -0.07001464033749102,
+            "upper_95": -0.003190718861821389,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": -0.020323149431051735,
+          "bootstrap_95ci": {
+            "lower_95": -0.05077112172604635,
+            "upper_95": 0.009799648091609324,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "coral_vs_unweighted_ce",
+      "first_model": "hybrid_coral",
+      "second_model": "hybrid_cross_attention_ce",
+      "dataset": "Messidor-2",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": -0.013016871219237077,
+      "sample_sd_seed_delta_qwk": 0.11204714697863183,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": -0.14222031566188187,
+          "bootstrap_95ci": {
+            "lower_95": -0.18750937986317498,
+            "upper_95": -0.09938516245706513,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": 0.057451332415029976,
+          "bootstrap_95ci": {
+            "lower_95": 0.022750292712097407,
+            "upper_95": 0.09231660359592209,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": 0.04571836958914066,
+          "bootstrap_95ci": {
+            "lower_95": 0.007740838856622515,
+            "upper_95": 0.08830897994762685,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "coral_vs_unweighted_ce",
+      "first_model": "hybrid_coral",
+      "second_model": "hybrid_cross_attention_ce",
+      "dataset": "IDRiD",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": 0.019857064225712612,
+      "sample_sd_seed_delta_qwk": 0.06700703566492516,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": 0.029076703349883215,
+          "bootstrap_95ci": {
+            "lower_95": -0.06532192358804774,
+            "upper_95": 0.12468103706959231,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": 0.08177687354742313,
+          "bootstrap_95ci": {
+            "lower_95": -0.03980320870722383,
+            "upper_95": 0.19751742143893525,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": -0.05128238422016851,
+          "bootstrap_95ci": {
+            "lower_95": -0.17811909327651967,
+            "upper_95": 0.07003054810979067,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    },
+    {
+      "comparison": "coral_vs_unweighted_ce",
+      "first_model": "hybrid_coral",
+      "second_model": "hybrid_cross_attention_ce",
+      "dataset": "DDR",
+      "seed_count": 3,
+      "mean_seed_delta_qwk": 0.020646143666953425,
+      "sample_sd_seed_delta_qwk": 0.08505714614615181,
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_qwk": -0.07386417198964035,
+          "bootstrap_95ci": {
+            "lower_95": -0.09859309522060539,
+            "upper_95": -0.04972227387228926,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 43,
+          "delta_qwk": 0.04475895316159839,
+          "bootstrap_95ci": {
+            "lower_95": 0.022150488689384847,
+            "upper_95": 0.06935937335461041,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        },
+        {
+          "seed": 44,
+          "delta_qwk": 0.09104364982890223,
+          "bootstrap_95ci": {
+            "lower_95": 0.06824826577245559,
+            "upper_95": 0.11457733641073213,
+            "replicates": 2000,
+            "method": "paired class-stratified image bootstrap; same sampled images for both models"
+          }
+        }
+      ]
+    }
+  ]
+}

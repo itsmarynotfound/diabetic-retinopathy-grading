@@ -1,6 +1,6 @@
 # Dataset Access, Provenance, and Attribution
 
-Reviewed: 2026-12-23
+Reviewed: 2026-12-27
 
 This records what can be established from the current repository and dataset-provider pages. It is a research-use audit, not a legal opinion. It does not establish the exact release downloaded when local archives lack version records.
 
@@ -27,6 +27,10 @@ This records what can be established from the current repository and dataset-pro
 4. Add the official Messidor-2 acknowledgment text and dataset references to the manuscript draft if the official collection is confirmed as the source of the images.
 
 The current 9,062 study image files were re-hashed on 2026-12-23 and all byte hashes matched the exact-duplicate audit records (zero missing files and zero mismatches). This anchors current local file contents to the leakage audit. For APTOS and IDRiD, separate cache comparisons also anchor local files to the recorded KaggleHub versions; for DDR the notebook documents the processing sequence, but no source archive checksum is available.
+
+The official ADCIS Messidor-2 page was rechecked on 2026-12-26. It describes 1,748 images without official DR ground-truth labels, limits use to research/education, prohibits copying/redistribution and unauthorized commercial use, and requires an access request plus publication acknowledgment and references. The Kaggle v2 page still exposes no readable card/license metadata in the available page view. This confirms the official collection's terms but does not resolve whether this project's third-party Kaggle-preprocessed image copy was obtained or used under those terms. See the [official ADCIS page](https://www.adcis.net/en/third-party/messidor2/) and [Kaggle package page](https://www.kaggle.com/datasets/mariaherrerot/messidor2preprocess).
+
+On 2026-12-27, the ADCIS page was rechecked through search results: it still requires a personal access request and acceptance of the license agreement, restricts copying/redistribution and unauthorized commercial use, and requires publication acknowledgment. This does not establish that the Kaggle mirror followed those requirements or that this team accepted the agreement. The Kaggle API metadata endpoint was not accessible in the available browser tool, so no first-party license metadata was recovered. Keep the status unresolved; do not infer a license from Kaggle's hosting or a secondary paper's license statement.
 
 The local KaggleHub cache for `mariaherrerot/messidor2preprocess` version 2 contains only `messidor_data.csv`; it has no dataset card, README, or license file. The notebook's `CC-BY-4.0.txt` and `LICENSE.txt` were found under the separate IDRiD ground-truth folder, so they do not establish Messidor-2 terms.
 

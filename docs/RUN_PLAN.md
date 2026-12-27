@@ -47,3 +47,7 @@ Run `scripts/benchmark_model_cost.py --run-dir ...` once for one checkpoint in e
 - The 19-run matrix is not launched from this environment. It would require downloading three weight sets and running the training workload on CPU. Use an accelerator-equipped environment with network access, then rerun the readiness check. No training or evaluation run was started.
 
 Do not treat the previous preliminary results as the outputs of this run plan; they used the duplicate-contaminated metadata documented in `DATA_LEAKAGE_AUDIT.md`.
+
+## Interruption and resume
+
+The trainer accepts `--resume-run-dir <run-directory>` for an interrupted run. It restores the model and optimizer from the latest complete epoch checkpoint and appends to the existing history. New runs save `latest_checkpoint.pth` every epoch; older interrupted runs may fall back to `best_checkpoint.pth` only when its epoch exactly matches the last history row. Resume events are written to `resume_events.json` and copied into final run metadata. Because RNG state was not stored in the original interrupted checkpoint, the resumed run reseeds at restart; exact uninterrupted random-stream equivalence is not claimed. Such a run must disclose this limitation.

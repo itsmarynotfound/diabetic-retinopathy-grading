@@ -267,6 +267,10 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--model", required=True)
     parser.add_argument("--seed", required=True, type=int)
+    parser.add_argument(
+        "--resume-run-dir", type=Path,
+        help="Resume an interrupted run directory from its latest complete epoch checkpoint.",
+    )
     args = parser.parse_args()
 
     config_path = args.config if args.config.is_absolute() else ROOT / args.config
@@ -357,24 +361,80 @@ def main() -> None:
         weight_decay=train_config["weight_decay"],
     )
 
-    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    run_id = f"{args.model}_seed{args.seed}_{timestamp}"
-    run_dir = ROOT / config["output_dir"] / run_id
-    run_dir.mkdir(parents=True, exist_ok=False)
     frozen_config = {
         "config": config,
         "selected_model": args.model,
         "seed": args.seed,
     }
     config_hash = canonical_json_hash(frozen_config)
-    (run_dir / "config.json").write_text(json.dumps(frozen_config, indent=2) + "\n")
+    resume_events = []
+    if args.resume_run_dir:
+        run_dir = args.resume_run_dir if args.resume_run_dir.is_absolute() else ROOT / args.resume_run_dir
+        run_dir = run_dir.resolve()
+        expected_root = (ROOT / config["output_dir"]).resolve()
+        if run_dir.parent != expected_root:
+            raise ValueError(f"Resume directory must be a direct child of {expected_root}")
+        run_id = run_dir.name
+        run_config_path = run_dir / "config.json"
+        history_path = run_dir / "training_history.csv"
+        if not run_config_path.is_file() or not history_path.is_file():
+            raise FileNotFoundError("Resume directory must contain config.json and training_history.csv")
+        saved_frozen_config = json.loads(run_config_path.read_text())
+        if saved_frozen_config != frozen_config:
+            raise ValueError("Resume config/model/seed does not match the current frozen configuration")
+        metadata_path = run_dir / "run_metadata.json"
+        if metadata_path.exists():
+            raise FileExistsError("This run already has final metadata and cannot be resumed")
+        history = pd.read_csv(history_path).to_dict(orient="records")
+        if not history:
+            raise ValueError("Cannot resume a run without at least one completed epoch")
+        resume_events_path = run_dir / "resume_events.json"
+        if resume_events_path.exists():
+            resume_events = json.loads(resume_events_path.read_text())
+    else:
+        timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        run_id = f"{args.model}_seed{args.seed}_{timestamp}"
+        run_dir = ROOT / config["output_dir"] / run_id
+        run_dir.mkdir(parents=True, exist_ok=False)
+        (run_dir / "config.json").write_text(json.dumps(frozen_config, indent=2) + "\n")
+        history = []
 
-    history = []
+    checkpoint_path = run_dir / "best_checkpoint.pth"
+    latest_checkpoint_path = run_dir / "latest_checkpoint.pth"
     best_qwk = -float("inf")
     best_val_loss = float("inf")
-    checkpoint_path = run_dir / "best_checkpoint.pth"
+    start_epoch = 1
+    if args.resume_run_dir:
+        source_checkpoint = latest_checkpoint_path if latest_checkpoint_path.is_file() else checkpoint_path
+        if not source_checkpoint.is_file():
+            raise FileNotFoundError("No complete checkpoint is available to resume")
+        resume_checkpoint = torch.load(source_checkpoint, map_location=device, weights_only=True)
+        checkpoint_epoch = int(resume_checkpoint["epoch"])
+        history_epoch = int(history[-1]["epoch"])
+        if checkpoint_epoch != history_epoch:
+            raise ValueError(
+                f"Checkpoint epoch {checkpoint_epoch} does not match last completed history epoch {history_epoch}; "
+                "refusing an ambiguous resume."
+            )
+        if resume_checkpoint.get("config_sha256") != config_hash:
+            raise ValueError("Resume checkpoint config fingerprint does not match the frozen configuration")
+        model.load_state_dict(resume_checkpoint["model_state_dict"], strict=True)
+        optimizer.load_state_dict(resume_checkpoint["optimizer_state_dict"])
+        best_qwk = float(resume_checkpoint.get("best_validation_qwk", resume_checkpoint["best_validation_qwk"]))
+        best_val_loss = float(resume_checkpoint.get("best_validation_loss", resume_checkpoint["best_validation_loss"]))
+        start_epoch = checkpoint_epoch + 1
+        if start_epoch > train_config["epochs"]:
+            raise ValueError("The run already reached the configured epoch limit")
+        resume_events.append({
+            "resumed_at_utc": datetime.now(timezone.utc).isoformat(),
+            "resume_from_epoch": checkpoint_epoch,
+            "checkpoint_file": source_checkpoint.name,
+            "rng_policy": "reseeded at resume; exact uninterrupted random-stream equivalence is not claimed",
+        })
+        resume_events_path.write_text(json.dumps(resume_events, indent=2) + "\n")
+        print(f"Resuming {run_id} from epoch {checkpoint_epoch}; next epoch={start_epoch}", flush=True)
 
-    for epoch in range(1, train_config["epochs"] + 1):
+    for epoch in range(start_epoch, train_config["epochs"] + 1):
         started = time.perf_counter()
         train_metrics = run_epoch(model, train_loader, device, criterion, output_type, optimizer)
         validation_metrics = run_epoch(model, validation_loader, device, criterion, output_type)
@@ -395,27 +455,30 @@ def main() -> None:
         if better or tied_better_loss:
             best_qwk = validation_metrics["qwk"]
             best_val_loss = validation_metrics["loss"]
-            torch.save({
-                "model_state_dict": model.state_dict(),
-                "optimizer_state_dict": optimizer.state_dict(),
-                "epoch": epoch,
-                "best_validation_qwk": best_qwk,
-                "best_validation_loss": best_val_loss,
-                "model_key": args.model,
-                "architecture": model_config["architecture"],
-                "seed": args.seed,
-                "class_weights_computed": class_weights.tolist(),
-                "class_weighting": class_weighting,
-                "class_weights_used": class_weights.tolist() if class_weighting == "inverse_frequency" else None,
-                "output_type": output_type,
-                "config_sha256": config_hash,
-            }, checkpoint_path)
+        checkpoint_data = {
+            "model_state_dict": model.state_dict(),
+            "optimizer_state_dict": optimizer.state_dict(),
+            "epoch": epoch,
+            "best_validation_qwk": best_qwk,
+            "best_validation_loss": best_val_loss,
+            "model_key": args.model,
+            "architecture": model_config["architecture"],
+            "seed": args.seed,
+            "class_weights_computed": class_weights.tolist(),
+            "class_weighting": class_weighting,
+            "class_weights_used": class_weights.tolist() if class_weighting == "inverse_frequency" else None,
+            "output_type": output_type,
+            "config_sha256": config_hash,
+        }
+        if better or tied_better_loss:
+            torch.save(checkpoint_data, checkpoint_path)
+        torch.save(checkpoint_data, latest_checkpoint_path)
 
         print(
             f"{run_id} epoch {epoch}/{train_config['epochs']} "
             f"train_qwk={train_metrics['qwk']:.4f} "
             f"val_qwk={validation_metrics['qwk']:.4f} "
-            f"val_loss={validation_metrics['loss']:.4f}"
+            f"val_loss={validation_metrics['loss']:.4f}", flush=True
         )
 
     best_checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=True)
@@ -472,6 +535,11 @@ def main() -> None:
         "validation_predictions_sha256": sha256_file(validation_predictions_path),
         "test_evaluated": False,
         "external_data_used": False,
+        "resume_events": resume_events,
+        "resume_rng_note": (
+            "Exact uninterrupted random-stream equivalence is not claimed after resume."
+            if resume_events else None
+        ),
         "finished_at_utc": datetime.now(timezone.utc).isoformat(),
     }
     (run_dir / "run_metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")

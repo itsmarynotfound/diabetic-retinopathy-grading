@@ -1,0 +1,127 @@
+{
+  "started_at_utc": "2026-12-26T17:43:34.938833+00:00",
+  "max_hours": 10.0,
+  "queue_total": 19,
+  "items": [
+    {
+      "model": "efficientnet_b0",
+      "seed": 42,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "efficientnet_b0",
+      "seed": 43,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "efficientnet_b0",
+      "seed": 44,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "deit_small",
+      "seed": 42,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "deit_small",
+      "seed": 43,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "deit_small",
+      "seed": 44,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "coatnet_0",
+      "seed": 42,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "coatnet_0",
+      "seed": 43,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "coatnet_0",
+      "seed": 44,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "hybrid_coral",
+      "seed": 42,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "hybrid_coral",
+      "seed": 43,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "hybrid_coral",
+      "seed": 44,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "hybrid_late_coral",
+      "seed": 42,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "hybrid_late_coral",
+      "seed": 43,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "hybrid_late_coral",
+      "seed": 44,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "hybrid_cross_attention_ce",
+      "seed": 42,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "hybrid_cross_attention_ce",
+      "seed": 43,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "hybrid_cross_attention_ce",
+      "seed": 44,
+      "status": "skipped",
+      "detail": "already trained and evaluated"
+    },
+    {
+      "model": "dinov2_linear_probe",
+      "seed": 42,
+      "run_dir": "experiments/aptos_baseline_runs/dinov2_linear_probe_seed42_20261226T174336Z",
+      "status": "complete",
+      "detail": "evaluation complete"
+    }
+  ],
+  "log_path": "results/continue_until_matrix_complete_20261225/queue.log",
+  "updated_at_utc": "2026-12-26T18:10:04.999566+00:00",
+  "last_queue_index": 19,
+  "stop_reason": "queue exhausted",
+  "finished_at_utc": "2026-12-26T18:10:04.999562+00:00"
+}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+from pathlib import Path
 
 import torch
 from torch import nn
@@ -42,6 +43,11 @@ def create_dinov2_probe(model_config: dict, num_classes: int):
     hub_repo = model_config["hub_repo"]
     code_revision = model_config["code_revision"]
     hub_model = model_config["hub_model"]
+    # Keep PyTorch Hub's trust list and source cache inside the project. The
+    # managed local runtime cannot write to the user's ~/.cache directory.
+    hub_cache_dir = Path(__file__).resolve().parents[1] / "data" / "cache" / "torch_hub"
+    hub_cache_dir.mkdir(parents=True, exist_ok=True)
+    torch.hub.set_dir(str(hub_cache_dir))
     backbone = torch.hub.load(
         f"{hub_repo}:{code_revision}", hub_model, pretrained=True, trust_repo=True
     )

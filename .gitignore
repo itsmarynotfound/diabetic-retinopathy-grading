@@ -11,6 +11,7 @@ datasets/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+.matplotlib_cache/
 .venv/
 venv/
 env/

@@ -1,68 +1,46 @@
 # Diabetic Retinopathy Grading Research
 
-**Status: Research in Progress**
+**Status: Experiment matrix complete; manuscript and submission checks in progress.**
 
-Multi-dataset study of deep learning methods for five-class diabetic retinopathy grading (0-4).
+This project compares ImageNet-initialized models for five-grade diabetic retinopathy grading. The frozen 19-run matrix is complete: six primary model conditions × three seeds, plus one supplementary DINOv2 linear probe. Each run was evaluated on the same four fixed partitions, producing 76 frozen evaluations.
 
-## Implemented Baselines
-- EfficientNet-B0
-- DeiT-S
-- CoAtNet-0
-- EfficientNet-B0/DeiT-S hybrid and matched ablation code (not yet trained)
-- Frozen DINOv2 ViT-S/14 linear-probe code (supplementary; not yet trained)
-- Cross-seed aggregation code (requires completed frozen evaluations)
-- Cross-dataset external validation
-- DDR preprocessing ablation
+## Models and primary finding
 
-## Preliminary Results
+- EfficientNet-B0, DeiT-S, and CoAtNet-0
+- EfficientNet-B0/DeiT-S cross-attention + CORAL hybrid
+- Matched late-fusion + CORAL and cross-attention + unweighted-CE ablations
+- One-seed frozen DINOv2 linear probe (supplementary only)
 
-**Historical results below use the previous metadata. An exact-image audit found duplicate content crossing APTOS train/test, conflicting grades for identical APTOS images, and repeated images within the old DDR and Messidor-2 test sets. These numbers are exploratory only; do not use them as clean held-out paper results.** New runs use deduplicated metadata; see [data leakage audit](docs/DATA_LEAKAGE_AUDIT.md).
+CoAtNet-0 had the highest mean QWK on APTOS internal test, Messidor-2, and IDRiD. Late-fusion + CORAL had the highest mean QWK on DDR. The cross-attention + CORAL model did not lead on any dataset, so the results do not support a general hybrid-superiority claim. Full metrics, paired contrasts, and limitations are documented in the manuscript and supplementary tables.
 
-### APTOS Internal Test
-| Metric | EfficientNet-B0 | DeiT-S (weighted run 2) |
-|---|---:|---:|
-| Accuracy | 0.8251 | 0.8033 |
-| QWK | 0.8674 | 0.8724 |
-| Macro F1 | 0.6398 | 0.6299 |
-| AUC | 0.9286 | 0.9214 |
-| ECE | 0.1018 | 0.0508 |
+- [Conference manuscript draft](docs/MANUSCRIPT_DRAFT.md)
+- [Supplementary metrics and model cost](docs/SUPPLEMENTARY_RESULTS.md)
+- [Per-seed QWK and bootstrap intervals](docs/SUPPLEMENTARY_QWK_BOOTSTRAP.md)
+- [Experiment progress and artifacts](docs/RUN_PROGRESS.md)
+- [Paper completion checklist](docs/PAPER_COMPLETION_CHECKLIST.md)
 
-### External Validation (QWK)
-| Dataset | EfficientNet-B0 | DeiT-S (weighted run 2) |
-|---|---:|---:|
-| Messidor-2 | 0.4682 | 0.3440 |
-| IDRiD | 0.5433 | 0.3149 |
-| DDR | 0.3315 | 0.2400 |
+## Data and evaluation
 
-## Proposed Architecture
-An EfficientNet-B0/DeiT-S hybrid with CNN-to-ViT cross-attention and an ordered CORAL head is implemented in `models/hybrid_coral.py`, alongside matched late-fusion/CORAL and cross-attention/categorical-CE ablation variants. These new conditions are code only; they have not been trained or evaluated.
+Training and checkpoint selection use APTOS only. The fixed image-level partitions are APTOS train/validation/test 2,794/350/350; Messidor-2 1,740; IDRiD official test 103; and DDR test 3,725. External datasets are evaluated without fine-tuning, target-based threshold selection, calibration, or target normalization statistics. Patient identifiers are unavailable, so patient-level independence is not established.
 
-## Datasets
-Source collections: APTOS (3,662 images), DDR (3,759), IDRiD (103), Messidor-2 (1,744). The current study metadata uses APTOS 2,794/350/350 train/validation/test, DDR 3,725, IDRiD 103, and Messidor-2 1,740 after duplicate and near-duplicate controls. Dataset images are not included; users must obtain them from their respective sources and comply with their terms.
+The Messidor-2 labels in the local version-2 Kaggle package match all 1,744 shared gradable rows in the Google Brain adjudicated-grade CSV by normalized image identifier, grade, DME, and gradability. Four ungradable rows are absent from the Kaggle package and four exact duplicate images were collapsed, leaving 1,740 evaluation images. The local Kaggle package's license snapshot and team access receipt remain unresolved. See [dataset provenance](docs/DATASET_PROVENANCE.md) before redistributing any artifact.
 
-## Limitations
-- Preliminary baseline results; single reported seed.
-- DeiT-S values use class-weighted cross-entropy. EfficientNet-B0 run-2 seed and original training script are not preserved in the repository.
-- External domain shift affects performance.
-- New hybrid, ablation, and DINOv2 probe conditions remain unevaluated.
-- DINOv2 uses web-curated LVD-142M pretraining, so exact overlap with retinal evaluation images cannot be ruled out; interpret it as exploratory only.
-- Not intended for clinical diagnosis.
+**Historical results in the earlier README are not current-protocol results.** They were removed from this overview because they use old partitions affected by exact duplicate leakage and conflicting labels. The current aggregate is [`aggregate_summary.csv`](results/continue_until_matrix_complete_20261225/aggregate_summary.csv); do not mix old and current results.
 
-## Research planning
-- [Prioritized action list](docs/RESEARCH_ACTIONS.md)
-- [Project worklog and audit findings](docs/PROJECT_WORKLOG.md)
-- [Baseline experiment provenance](docs/EXPERIMENT_PROVENANCE.md)
-- [Proposed experiment protocol](docs/EXPERIMENT_PROTOCOL_DRAFT.md)
-- [Label mapping audit](docs/LABEL_AUDIT.md)
-- [Dataset provenance and access terms](docs/DATASET_PROVENANCE.md)
-- [Exact duplicate and split audit](docs/DATA_LEAKAGE_AUDIT.md)
-- [19-run experiment plan and environment preflight](docs/RUN_PLAN.md)
-- [Candidate literature gap and study positioning](docs/LITERATURE_GAP.md)
+## Reproducibility
 
-The reproducible trainer is `scripts/train_aptos_baseline.py`, with shared settings in `configs/aptos_baselines.json`. Run `scripts/check_run_readiness.py` before launching to check the metadata, accelerator, and cached pretrained weights. The trainer runs one APTOS model/seed per invocation and exports predictions on that checkpoint's validation split. Run `scripts/evaluate_aptos_run.py --run-dir <run-directory>` for frozen evaluation on APTOS test, Messidor-2, IDRiD and DDR. The runner supports hybrid/CORAL, ablations, and the supplementary DINOv2 probe. `scripts/benchmark_model_cost.py --run-dir <run-directory>` measures model-only latency and parameters; its FLOPs field is a partial PyTorch-profiler estimate, not a complete model count. After the planned runs are frozen and evaluated, `python scripts/aggregate_experiment_results.py` creates mean/standard-deviation tables and a per-seed audit JSON under `results/aptos_baseline_runs/`. It refuses to write the final aggregate until all 19 model/seed runs have all four dataset evaluations; `--allow-incomplete` is for interim inspection only.
+The shared protocol and configuration are in [`docs/EXPERIMENT_PROTOCOL_DRAFT.md`](docs/EXPERIMENT_PROTOCOL_DRAFT.md) and `configs/aptos_baselines.json`. Training, frozen evaluation, aggregation, paired QWK comparison, and cost benchmarking are implemented in `scripts/`. Machine-readable run artifacts include checkpoint/config fingerprints, predictions, metrics, and evaluation metadata.
+
+The experiments ran on an Apple ARM CPU/MPS environment. Cost benchmarks are model-forward-only batch-1 measurements on that machine; profiler FLOPs are partial and must not be presented as complete FLOP counts. DINOv2 is supplementary because retinal overlap in its web-curated pretraining data cannot be excluded.
+
+## Remaining publication work
+
+The scientific results draft is ready for advisor review. Before submission, resolve dataset access/provenance records, select a conference and apply its current template, add author and funding/conflict/ethics statements, and complete final reference and Methods checks. Track these in [`docs/PAPER_COMPLETION_CHECKLIST.md`](docs/PAPER_COMPLETION_CHECKLIST.md).
 
 ## Environment
-Python, PyTorch, torchvision, timm, NumPy, pandas, scikit-learn, Pillow. Experiments used Apple Silicon with MPS acceleration.
+
+Python, PyTorch, torchvision, timm, NumPy, pandas, scikit-learn, and Pillow. Data files are not included; obtain datasets through their providers and follow their access terms.
 
 ## Disclaimer
-Academic research only. Not a medical device and not for clinical decision-making.
+
+Academic research only. This project is not a medical device and is not intended for clinical decision-making.
