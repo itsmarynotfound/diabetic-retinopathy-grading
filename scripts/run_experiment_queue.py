@@ -97,7 +97,7 @@ def evaluate_run(run_dir: Path, log) -> tuple[bool, str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-hours", type=float, default=10.0)
-    parser.add_argument("--log-dir", type=Path, default=ROOT / "results/overnight_20261225")
+    parser.add_argument("--log-dir", type=Path, default=ROOT / "results/experiment_queue_logs")
     args = parser.parse_args()
     if args.max_hours <= 0:
         parser.error("--max-hours must be positive")

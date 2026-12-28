@@ -18,6 +18,8 @@ CoAtNet-0 had the highest mean QWK on APTOS internal test, Messidor-2, and IDRiD
 - [Per-seed QWK and bootstrap intervals](docs/SUPPLEMENTARY_QWK_BOOTSTRAP.md)
 - [Experiment progress and artifacts](docs/RUN_PROGRESS.md)
 - [Paper completion checklist](docs/PAPER_COMPLETION_CHECKLIST.md)
+- [Advisor presentation (PDF)](docs/figures/DR_Advisor_Presentation_2026-12-28.pdf) and [speaker notes](docs/ADVISOR_PRESENTATION_NOTES.md)
+- [Plain-language literature comparison](docs/LITERATURE_COMPARISON_PLAIN_TURKISH.md)
 
 ## Data and evaluation
 
